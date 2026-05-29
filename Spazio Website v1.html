@@ -1,0 +1,3573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spazio — A cultural creative partner at the speed of manufacturing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink:       #1c1917;
+  --ink2:      #44403c;
+  --ink3:      #78716c;
+  --ink4:      #a8a29e;
+  --paper:     #f6f2ec;
+  --paper2:    #ede7dc;
+  --paper3:    #e0d8c9;
+  --clay:      #b5451b;
+  --clay-deep: #8f3412;
+  --ochre:     #c89a3a;
+  --moss:      #6f7a4a;
+  --line:      rgba(28,25,23,0.10);
+  --line2:     rgba(28,25,23,0.06);
+  --max:       1240px;
+  --serif:     'Cormorant Garamond', 'Times New Roman', serif;
+  --mono:      'DM Mono', ui-monospace, monospace;
+  --sans:      'Inter', system-ui, sans-serif;
+
+  /* Pace + display — swapped by tweaks panel */
+  --pace-section:    120px;
+  --pace-section-lg: 140px;
+  --pace-display-mult: 1;
+  --pace-gap:        60px;
+  --display-weight:  300;
+  --display-letter:  -0.025em;
+  --display-line:    0.93;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  font-weight: 400;
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+img, svg { display: block; max-width: 100%; }
+
+/* ─────────────────────────────────────────  NAV  ───────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px; height: 68px;
+  background: rgba(246,242,236,0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line2);
+  transition: border-color 0.25s;
+}
+nav.scrolled { border-bottom-color: var(--line); }
+
+.nav-logo {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 22px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.nav-logo span { color: var(--clay); }
+
+.nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+
+.nav-links a {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  transition: color 0.2s;
+  position: relative;
+}
+.nav-links a:hover { color: var(--ink); }
+
+.nav-cta {
+  font-family: var(--sans) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  color: var(--paper) !important;
+  background: var(--ink);
+  padding: 10px 22px;
+  border-radius: 2px;
+  transition: background 0.2s !important;
+}
+.nav-cta:hover { background: var(--clay) !important; color: var(--paper) !important; }
+
+/* ─────────────────────────────────────────  TYPE UTILS  ───────────────────────────────────────── */
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink3);
+}
+.eyebrow .dot {
+  display: inline-block;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--clay);
+  margin-right: 10px;
+  vertical-align: 2px;
+}
+
+.display {
+  font-family: var(--serif);
+  font-weight: 300;
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.display em { font-style: italic; color: var(--clay); font-weight: 400; }
+
+.lead {
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--ink2);
+  max-width: 52ch;
+}
+
+.kicker {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink4);
+}
+
+/* ─────────────────────────────────────────  SECTION SHELL  ───────────────────────────────────────── */
+section { position: relative; }
+.shell { max-width: var(--max); margin: 0 auto; padding: 0 40px; }
+
+.divider {
+  height: 1px;
+  background: var(--line);
+  max-width: var(--max);
+  margin: 0 auto;
+}
+
+.section-head {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 60px;
+  align-items: start;
+  padding: 28px 0 56px;
+  border-top: 1px solid var(--line);
+}
+.section-head .number {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 22px;
+  color: var(--clay);
+  letter-spacing: 0.04em;
+}
+.section-head .heading {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(32px, 4vw, 56px);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+}
+.section-head .heading em { font-style: italic; color: var(--clay); font-weight: 400; }
+.section-head .meta {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink4);
+  margin-bottom: 14px;
+}
+
+/* ─────────────────────────────────────────  HERO  ───────────────────────────────────────── */
+.hero {
+  padding: calc(var(--pace-section) + 12px) 40px var(--pace-section);
+  position: relative;
+  overflow: hidden;
+  min-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hero-bg-mark {
+  position: absolute;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(28,25,23,0.05);
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+  font-size: clamp(280px, 36vw, 560px);
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  bottom: -8vw;
+  right: -4vw;
+  z-index: 0;
+}
+
+.hero-top {
+  position: relative;
+  z-index: 2;
+  max-width: var(--max);
+  margin: 0 auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+.hero-top-left { padding-top: 4px; }
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 14px 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 40px;
+  background: rgba(255,255,255,0.5);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink2);
+  margin-bottom: 36px;
+}
+.hero-eyebrow .live {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--clay);
+  box-shadow: 0 0 0 3px rgba(181,69,27,0.18);
+  animation: pulse 2.2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { box-shadow: 0 0 0 3px rgba(181,69,27,0.18); }
+  50%     { box-shadow: 0 0 0 6px rgba(181,69,27,0.05); }
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-weight: var(--display-weight);
+  font-size: calc(clamp(56px, 8.4vw, 134px) * var(--pace-display-mult));
+  line-height: var(--display-line);
+  letter-spacing: var(--display-letter);
+  color: var(--ink);
+}
+.hero h1 em { font-style: italic; color: var(--clay); font-weight: 400; }
+.hero h1 .rule {
+  display: inline-block;
+  width: 0.6em;
+  height: 0.05em;
+  background: var(--ink);
+  vertical-align: 0.25em;
+  margin-right: 0.15em;
+}
+
+.hero-top-right {
+  padding-top: clamp(48px, 7vw, 100px);
+}
+.hero-descriptor {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--ink2);
+  margin-bottom: 28px;
+  font-weight: 400;
+  max-width: 42ch;
+}
+.hero-descriptor strong { font-weight: 600; color: var(--ink); }
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--paper);
+  background: var(--ink);
+  border-radius: 2px;
+  padding: 15px 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  transition: background 0.2s, transform 0.1s;
+}
+.btn-primary::after {
+  content: '→';
+  font-size: 16px;
+  transition: transform 0.2s;
+}
+.btn-primary:hover { background: var(--clay); }
+.btn-primary:hover::after { transform: translateX(3px); }
+
+.btn-link {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink2);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--ink3);
+  transition: color 0.2s, border-color 0.2s;
+}
+.btn-link:hover { color: var(--clay); border-color: var(--clay); }
+
+.hero-bottom {
+  position: relative;
+  z-index: 2;
+  max-width: var(--max);
+  margin: 0 auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  padding-top: 56px;
+  margin-top: 60px;
+  border-top: 1px solid var(--line);
+}
+
+.hero-stat .num {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: 44px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+.hero-stat .num em { font-style: italic; color: var(--clay); font-weight: 400; }
+.hero-stat .label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  max-width: 18ch;
+  line-height: 1.5;
+}
+
+/* ─────────────────────────────────────────  MARQUEE  ───────────────────────────────────────── */
+.marquee {
+  background: var(--ink);
+  color: var(--paper);
+  overflow: hidden;
+  padding: 22px 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+.marquee-track {
+  display: flex;
+  gap: 56px;
+  white-space: nowrap;
+  animation: scroll 40s linear infinite;
+  width: max-content;
+}
+@keyframes scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 56px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 28px;
+  letter-spacing: -0.01em;
+}
+.marquee-item .dot {
+  display: inline-block;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--ochre);
+}
+
+/* ─────────────────────────────────────────  POSITIONING  ───────────────────────────────────────── */
+.positioning {
+  padding: var(--pace-section) 40px;
+}
+.positioning-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: end;
+}
+.positioning-statement {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(34px, 4.2vw, 60px);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+}
+.positioning-statement em { font-style: italic; color: var(--clay); font-weight: 400; }
+.positioning-statement .strike {
+  position: relative;
+  color: var(--ink3);
+  white-space: nowrap;
+}
+.positioning-statement .strike::after {
+  content: '';
+  position: absolute;
+  left: -3%;
+  right: -3%;
+  top: 56%;
+  height: 2px;
+  background: var(--clay);
+  transform: rotate(-2deg);
+}
+
+.positioning-aside {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink2);
+  padding-bottom: 12px;
+}
+.positioning-aside p + p { margin-top: 18px; }
+
+/* ─────────────────────────────────────────  PROCESS / HOW WE WORK  ───────────────────────────────────────── */
+.process {
+  padding: 0 40px var(--pace-section-lg);
+}
+.process-grid {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+.process-step {
+  padding: 36px 28px 44px;
+  border-right: 1px solid var(--line);
+  background: var(--paper);
+  position: relative;
+  transition: background 0.25s;
+  display: flex;
+  flex-direction: column;
+  min-height: 360px;
+}
+.process-step:last-child { border-right: 0; }
+.process-step:hover { background: var(--paper2); }
+
+.step-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+.step-num {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 60px;
+  line-height: 0.9;
+  color: var(--clay);
+  letter-spacing: -0.02em;
+}
+.step-day {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink4);
+  text-align: right;
+}
+.step-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin-bottom: 14px;
+  color: var(--ink);
+}
+.step-desc {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink2);
+  margin-bottom: 22px;
+}
+.step-tags {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.step-tag {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 40px;
+  color: var(--ink3);
+}
+.step-tag.ai {
+  border-color: rgba(181,69,27,0.3);
+  color: var(--clay);
+  background: rgba(181,69,27,0.05);
+}
+.step-tag.ai::before {
+  content: '✦';
+  margin-right: 6px;
+  font-size: 10px;
+}
+
+/* ─────────────────────────────────────────  DELIVERS  ───────────────────────────────────────── */
+.delivers {
+  background: var(--ink);
+  color: var(--paper);
+  padding: var(--pace-section) 40px;
+}
+.delivers .shell {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 80px;
+  align-items: start;
+}
+.delivers .heading-block .eyebrow { color: rgba(246,242,236,0.5); }
+.delivers .heading-block h2 {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(36px, 4.4vw, 62px);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  margin-top: 18px;
+  margin-bottom: 24px;
+}
+.delivers .heading-block h2 em { font-style: italic; color: var(--ochre); font-weight: 400; }
+.delivers .heading-block p {
+  font-size: 16px;
+  line-height: 1.65;
+  color: rgba(246,242,236,0.65);
+  max-width: 32ch;
+}
+
+.delivers-list {
+  display: flex;
+  flex-direction: column;
+}
+.delivers-row {
+  display: grid;
+  grid-template-columns: 110px 1fr 200px;
+  gap: 32px;
+  align-items: baseline;
+  padding: 32px 0;
+  border-top: 1px solid rgba(246,242,236,0.12);
+}
+.delivers-row:last-child { border-bottom: 1px solid rgba(246,242,236,0.12); }
+.delivers-row .big {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: 64px;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: var(--paper);
+}
+.delivers-row .big em { font-style: italic; color: var(--ochre); font-weight: 400; }
+.delivers-row .title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+  color: var(--paper);
+}
+.delivers-row .copy {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: rgba(246,242,236,0.55);
+}
+
+/* ─────────────────────────────────────────  SERVICES  ───────────────────────────────────────── */
+.services {
+  padding: var(--pace-section-lg) 40px var(--pace-section);
+}
+.services-shell { max-width: var(--max); margin: 0 auto; }
+.services-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: end;
+  margin-bottom: 72px;
+}
+.services-intro h2 {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(40px, 5vw, 76px);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+.services-intro h2 em { font-style: italic; color: var(--clay); font-weight: 400; }
+.services-intro .eyebrow { margin-bottom: 22px; display: block; }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--ink);
+}
+.service {
+  padding: 36px 0 36px 0;
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 24px;
+  align-items: start;
+  padding-right: 36px;
+  border-right: 1px solid var(--line);
+}
+.service:nth-child(3n) { border-right: 0; padding-right: 0; }
+.service:nth-child(3n+1) { padding-left: 0; padding-right: 36px; }
+.service:nth-child(3n+2) { padding-left: 36px; padding-right: 36px; }
+.service:nth-child(3n) { padding-left: 36px; }
+
+.service-num {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--ink4);
+  padding-top: 6px;
+}
+.service-body h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin-bottom: 10px;
+}
+.service-body p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink2);
+  margin-bottom: 14px;
+}
+.service-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.service-list span {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink3);
+}
+
+/* ─────────────────────────────────────────  FOR MANUFACTURERS  ───────────────────────────────────────── */
+.manufacturers {
+  padding: 0 40px var(--pace-section-lg);
+}
+.manufacturers-card {
+  max-width: var(--max);
+  margin: 0 auto;
+  background: var(--paper2);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 80px;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 80px;
+  position: relative;
+  overflow: hidden;
+}
+.manufacturers-card::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 220px; height: 220px;
+  background: radial-gradient(circle at top right, rgba(181,69,27,0.12), transparent 60%);
+  pointer-events: none;
+}
+.manufacturers-left h2 {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(36px, 4.4vw, 60px);
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  margin: 18px 0 28px;
+}
+.manufacturers-left h2 em { font-style: italic; color: var(--clay); font-weight: 400; }
+.manufacturers-left p {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink2);
+  max-width: 40ch;
+}
+.manufacturers-left p + p { margin-top: 18px; }
+
+.benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.benefit {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 20px;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+}
+.benefit:last-child { border-bottom: 1px solid var(--line); }
+.benefit-icon {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 22px;
+  color: var(--clay);
+  line-height: 1;
+  padding-top: 4px;
+}
+.benefit h4 {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 14.5px;
+  margin-bottom: 6px;
+  color: var(--ink);
+  letter-spacing: -0.005em;
+}
+.benefit p {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink2);
+}
+
+/* ─────────────────────────────────────────  MANIFESTO  ───────────────────────────────────────── */
+.manifesto {
+  padding: var(--pace-section) 40px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  overflow: hidden;
+}
+.manifesto::before {
+  content: '"';
+  position: absolute;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 36vw;
+  line-height: 0.7;
+  color: rgba(181,69,27,0.04);
+  top: -8vw;
+  left: -2vw;
+  pointer-events: none;
+  user-select: none;
+}
+.manifesto-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+.manifesto .eyebrow { display: block; margin-bottom: 28px; }
+.manifesto blockquote {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(28px, 3.6vw, 50px);
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.manifesto blockquote em { font-style: italic; color: var(--clay); font-weight: 400; }
+.manifesto-attr {
+  margin-top: 36px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.manifesto-attr .line {
+  width: 32px; height: 1px; background: var(--ink3);
+}
+.manifesto-attr .text {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink3);
+}
+
+/* ─────────────────────────────────────────  CTA  ───────────────────────────────────────── */
+.cta {
+  background: var(--clay);
+  color: var(--paper);
+  padding: var(--pace-section-lg) 40px;
+  position: relative;
+  overflow: hidden;
+}
+.cta::before {
+  content: 'spazio';
+  position: absolute;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(280px, 32vw, 540px);
+  line-height: 0.85;
+  color: rgba(0,0,0,0.06);
+  bottom: -12vw;
+  right: -4vw;
+  white-space: nowrap;
+  letter-spacing: -0.04em;
+  pointer-events: none;
+}
+.cta-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+.cta .eyebrow { color: rgba(246,242,236,0.7); display: block; margin-bottom: 24px; }
+.cta .eyebrow .dot { background: var(--paper); }
+.cta h2 {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(48px, 7vw, 110px);
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  max-width: 18ch;
+  margin-bottom: 56px;
+}
+.cta h2 em { font-style: italic; }
+
+.cta-actions {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin-bottom: 80px;
+}
+
+.btn-light {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 14.5px;
+  color: var(--clay);
+  background: var(--paper);
+  border-radius: 2px;
+  padding: 17px 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  transition: background 0.2s, transform 0.1s;
+}
+.btn-light::after { content: '→'; transition: transform 0.2s; }
+.btn-light:hover { background: var(--ink); color: var(--paper); }
+.btn-light:hover::after { transform: translateX(3px); }
+
+.btn-light-ghost {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--paper);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(246,242,236,0.4);
+  transition: border-color 0.2s;
+}
+.btn-light-ghost:hover { border-color: var(--paper); }
+
+.cta-meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  padding-top: 40px;
+  border-top: 1px solid rgba(246,242,236,0.2);
+}
+.cta-meta-item .label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(246,242,236,0.6);
+  margin-bottom: 8px;
+}
+.cta-meta-item .value {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-style: italic;
+  font-size: 22px;
+  color: var(--paper);
+}
+
+/* ─────────────────────────────────────────  FOOTER  ───────────────────────────────────────── */
+footer {
+  background: var(--ink);
+  color: rgba(246,242,236,0.6);
+  padding: 80px 40px 32px;
+}
+.footer-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 80px;
+}
+.footer-brand .logo {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--paper);
+  margin-bottom: 20px;
+}
+.footer-brand .logo span { color: var(--clay); }
+.footer-brand p {
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 36ch;
+  margin-bottom: 24px;
+}
+.footer-brand .status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(246,242,236,0.5);
+}
+.footer-brand .status::before {
+  content: '';
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #6f9a4a;
+  box-shadow: 0 0 0 3px rgba(111,154,74,0.25);
+}
+
+.footer-col .title {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(246,242,236,0.4);
+  margin-bottom: 20px;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.footer-col a {
+  font-size: 14px;
+  font-weight: 400;
+  color: rgba(246,242,236,0.7);
+  transition: color 0.2s;
+}
+.footer-col a:hover { color: var(--paper); }
+
+.footer-bottom {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding-top: 28px;
+  border-top: 1px solid rgba(246,242,236,0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.footer-bottom span {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(246,242,236,0.3);
+}
+
+/* ─────────────────────────────────────────  RESPONSIVE  ───────────────────────────────────────── */
+@media (max-width: 1080px) {
+  .hero-top, .hero-bottom, .positioning-inner, .delivers .shell,
+  .services-intro, .manufacturers-card { grid-template-columns: 1fr; gap: 48px; }
+  .hero-bottom { grid-template-columns: repeat(2, 1fr); }
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .service { border-right: 0 !important; padding-right: 0 !important; padding-left: 0 !important; }
+  .service:nth-child(2n+1) { padding-right: 24px !important; border-right: 1px solid var(--line) !important; }
+  .process-grid { grid-template-columns: repeat(2, 1fr); }
+  .process-step:nth-child(2) { border-right: 0; }
+  .process-step { min-height: 320px; }
+  .delivers-row { grid-template-columns: 90px 1fr; gap: 24px; }
+  .delivers-row .copy { grid-column: 2; }
+  .manufacturers-card { padding: 56px 40px; }
+  .footer-inner { grid-template-columns: 1fr 1fr; gap: 40px; }
+}
+
+@media (max-width: 720px) {
+  nav { padding: 0 20px; height: 60px; }
+  .nav-links { gap: 18px; }
+  .nav-links li:nth-child(1), .nav-links li:nth-child(2) { display: none; }
+  .hero { padding: 100px 20px 60px; min-height: auto; }
+  .hero-bottom { grid-template-columns: 1fr 1fr; gap: 28px; }
+  .positioning, .delivers, .services, .manufacturers, .manifesto, .cta { padding-left: 20px; padding-right: 20px; }
+  .process { padding: 0 20px 80px; }
+  .process-grid { grid-template-columns: 1fr; }
+  .process-step { border-right: 0; border-bottom: 1px solid var(--line); }
+  .services-grid { grid-template-columns: 1fr; }
+  .service { padding-right: 0 !important; border-right: 0 !important; }
+  .service:nth-child(n) { padding-left: 0 !important; }
+  .delivers-row .big { font-size: 48px; }
+  .manufacturers-card { padding: 40px 24px; }
+  .marquee-item { font-size: 22px; gap: 36px; }
+  .marquee-track { gap: 36px; }
+  footer { padding: 56px 20px 28px; }
+  .footer-inner { grid-template-columns: 1fr; gap: 40px; margin-bottom: 56px; }
+  .cta-meta { grid-template-columns: 1fr; gap: 24px; }
+}
+
+/* ─────────────────────────────────────────  REVEAL  ───────────────────────────────────────── */
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════  NAV  ═══════════════════════════════════════ -->
+<nav id="main-nav">
+  <a class="nav-logo" href="#top">S P A Z I O<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#how">How we work</a></li>
+    <li><a href="Our Work.html">Work</a></li>
+    <li><a href="#services">What we do</a></li>
+    <li><a href="#manufacturers">For manufacturers</a></li>
+    <li><a href="#" class="nav-cta" onclick="openBriefModal(event)">Start a project</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════════════════════════════════  HERO  ═══════════════════════════════════════ -->
+<section class="hero" id="top">
+  <div class="hero-bg-mark">spazio</div>
+
+  <div class="hero-top">
+    <div class="hero-top-left">
+      <div class="hero-eyebrow"><span class="live"></span> Currently booking new partners</div>
+      <h1>A cultural<br>creative partner<br>at the speed of<br><em>manufacturing.</em></h1>
+    </div>
+
+    <div class="hero-top-right">
+      <p class="hero-descriptor">Spazio delivers more concept directions, faster iterations, and <strong>production-ready files</strong> — without the overhead of a large agency.</p>
+      <p class="hero-descriptor">We work directly with packaging manufacturers to make their clients' projects easier to win and <strong>faster to close.</strong></p>
+      <div class="hero-actions">
+        <a href="#" class="btn-primary" onclick="openBriefModal(event)">Start a project</a>
+        <a href="#how" class="btn-link">How we work ↓</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <div class="hero-stat">
+      <div class="num"><em>3×</em></div>
+      <div class="label">More concept directions per round</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">AI<em>+</em></div>
+      <div class="label">Augmented at every stage</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">100<em>%</em></div>
+      <div class="label">Production-ready handoff</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">0</div>
+      <div class="label">Agency-scale overhead</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════  MARQUEE  ═══════════════════════════════════════ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item">Packaging design <span class="dot"></span> Brand identity <span class="dot"></span> Structural &amp; dieline <span class="dot"></span> Production artwork <span class="dot"></span> Range architecture <span class="dot"></span> Pitch-ready concepts <span class="dot"></span></span>
+    <span class="marquee-item">Packaging design <span class="dot"></span> Brand identity <span class="dot"></span> Structural &amp; dieline <span class="dot"></span> Production artwork <span class="dot"></span> Range architecture <span class="dot"></span> Pitch-ready concepts <span class="dot"></span></span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════  POSITIONING  ═══════════════════════════════════════ -->
+<section class="positioning reveal">
+  <div class="positioning-inner">
+    <div class="positioning-statement">
+      Design at the speed of <span class="strike">an agency</span><br>&mdash; built for the speed of <em>the factory.</em>
+    </div>
+    <div class="positioning-aside">
+      <p>Most creative agencies are built for two-month timelines and seven-figure retainers. That's not how manufacturing works.</p>
+      <p>Spazio sits between the brand brief and the production line — bringing concepts forward in days, not weeks, with files that ship clean to your press the first time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════  HOW WE WORK  ═══════════════════════════════════════ -->
+<section class="process" id="how">
+  <div class="shell">
+    <div class="section-head">
+      <div>
+        <div class="meta">/ 01 — Process</div>
+        <div class="number">i.</div>
+      </div>
+      <div>
+        <h2 class="heading">How we work.<br>An AI-augmented studio,<br>built for <em>velocity.</em></h2>
+        <p class="lead" style="margin-top:24px;">Every step pairs senior creative judgement with AI-augmented tooling — so you get the rigour of a studio at the cadence of a manufacturing schedule.</p>
+      </div>
+    </div>
+
+    <div class="process-grid">
+      <div class="process-step">
+        <div class="step-head">
+          <div class="step-num">01</div>
+          <div class="step-day">Phase — Define</div>
+        </div>
+        <div class="step-title">Brief, sharpened.</div>
+        <div class="step-desc">We translate the manufacturer's brief into a tight creative platform — audience, shelf context, structural constraints, win conditions.</div>
+        <div class="step-tags">
+          <span class="step-tag">Strategy</span>
+          <span class="step-tag ai">AI synthesis</span>
+        </div>
+      </div>
+
+      <div class="process-step">
+        <div class="step-head">
+          <div class="step-num">02</div>
+          <div class="step-day">Phase — Explore</div>
+        </div>
+        <div class="step-title">Directions, plural.</div>
+        <div class="step-desc">Three to five distinct creative territories with rationale. Not aesthetic options — strategic ones. Choose a direction, not a colourway.</div>
+        <div class="step-tags">
+          <span class="step-tag">Concepting</span>
+          <span class="step-tag ai">AI exploration</span>
+          <span class="step-tag">Art direction</span>
+        </div>
+      </div>
+
+      <div class="process-step">
+        <div class="step-head">
+          <div class="step-num">03</div>
+          <div class="step-day">Phase — Develop</div>
+        </div>
+        <div class="step-title">Refine, resolve, range.</div>
+        <div class="step-desc">The chosen direction is developed across the full SKU range. Pull-throughs, hierarchy, language system, dieline interaction — solved.</div>
+        <div class="step-tags">
+          <span class="step-tag">Design</span>
+          <span class="step-tag">Range architecture</span>
+        </div>
+      </div>
+
+      <div class="process-step">
+        <div class="step-head">
+          <div class="step-num">04</div>
+          <div class="step-day">Phase — Deliver</div>
+        </div>
+        <div class="step-title">Production, clean.</div>
+        <div class="step-desc">Press-ready artwork on your dielines, separations, swatch books, handoff documentation. Sent to your prepress, not a queue.</div>
+        <div class="step-tags">
+          <span class="step-tag">Artwork</span>
+          <span class="step-tag">Prepress handoff</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════  REVISION PROTOCOL  ═══════════════════════════════════════ -->
+<section class="revisions" id="revisions">
+  <div class="shell">
+    <div class="section-head">
+      <div>
+        <div class="meta">/ 02 — Revision protocol</div>
+        <div class="number">ii.</div>
+      </div>
+      <div>
+        <h2 class="heading">Three rounds.<br>By <em>design.</em></h2>
+        <p class="lead" style="margin-top:24px;">Most studios over-promise rounds and under-deliver structure. We invert the order — <strong>decision first, design second, polish third.</strong> Each round answers a different question, so feedback compounds instead of contradicting itself.</p>
+      </div>
+    </div>
+
+    <div class="rounds-grid">
+      <article class="round">
+        <div class="round-head">
+          <span class="round-tag">Round 01</span>
+          <span class="round-question">Which direction?</span>
+        </div>
+        <h3 class="round-title">Direction selection.</h3>
+        <p class="round-desc">Client chooses one of three strategic directions. <strong>No design changes yet — just a decision.</strong> The conversation is about territory, not pixels.</p>
+        <ul class="round-list">
+          <li>Three distinct concept territories</li>
+          <li>Strategic rationale for each</li>
+          <li>One selected, two parked</li>
+        </ul>
+        <div class="round-outcome">→ Outcome: <em>a chosen direction.</em></div>
+      </article>
+
+      <article class="round">
+        <div class="round-head">
+          <span class="round-tag">Round 02</span>
+          <span class="round-question">Develop how?</span>
+        </div>
+        <h3 class="round-title">Development feedback.</h3>
+        <p class="round-desc"><strong>One consolidated set of written notes</strong> on the chosen direction. AI turns it into a revision brief the same session — every note tagged, prioritised, and answered in the next pass.</p>
+        <ul class="round-list">
+          <li>One round of consolidated notes</li>
+          <li>AI-structured revision brief</li>
+          <li>Full-range development</li>
+        </ul>
+        <div class="round-outcome">→ Outcome: <em>a resolved system.</em></div>
+      </article>
+
+      <article class="round">
+        <div class="round-head">
+          <span class="round-tag">Round 03</span>
+          <span class="round-question">Ship-ready?</span>
+        </div>
+        <h3 class="round-title">Refinement.</h3>
+        <p class="round-desc">Minor adjustments only. <strong>This is polish, not redesign.</strong> Type tweaks, line weights, copy refinements — the last few pixels before files go to press.</p>
+        <ul class="round-list">
+          <li>Pixel-level adjustments</li>
+          <li>Copy &amp; legal sign-off</li>
+          <li>Production-ready handoff</li>
+        </ul>
+        <div class="round-outcome">→ Outcome: <em>files that ship.</em></div>
+      </article>
+    </div>
+
+    <div class="rounds-footer">
+      <div class="rounds-footer-mark">✦</div>
+      <p>The protocol is the product. It's why our work ships clean — and why clients don't get stuck in a loop of contradictory feedback dressed up as "another round".</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.revisions {
+  padding: 0 40px var(--pace-section-lg);
+  background: var(--paper2);
+  border-top: 1px solid var(--line);
+}
+.revisions .section-head { border-top: 0; padding-top: 60px; }
+
+.rounds-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 56px;
+}
+
+.round {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 32px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.round:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(28,25,23,0.06);
+}
+.round::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--clay);
+  border-radius: 3px 3px 0 0;
+}
+
+.round:nth-child(1)::before { width: 33%; }
+.round:nth-child(2)::before { width: 66%; }
+.round:nth-child(3)::before { width: 100%; }
+
+.round-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.round-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--clay);
+}
+.round-question {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--ink3);
+}
+
+.round-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+
+.round-desc {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink2);
+  margin-bottom: 22px;
+}
+.round-desc strong { font-weight: 600; color: var(--ink); }
+
+.round-list {
+  list-style: none;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.round-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--ink2);
+  line-height: 1.5;
+}
+.round-list li::before {
+  content: '';
+  flex-shrink: 0;
+  width: 14px;
+  height: 1px;
+  background: var(--clay);
+  display: inline-block;
+  position: relative;
+  top: -4px;
+}
+
+.round-outcome {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--ink3);
+}
+.round-outcome em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--ink);
+  letter-spacing: 0;
+}
+
+.rounds-footer {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 20px;
+  align-items: start;
+  max-width: 740px;
+  padding: 24px 28px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.rounds-footer-mark {
+  font-family: var(--serif);
+  font-size: 22px;
+  color: var(--clay);
+  line-height: 1.2;
+}
+.rounds-footer p {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink2);
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .rounds-grid { grid-template-columns: 1fr; gap: 14px; }
+  .round:nth-child(n)::before { width: 100%; }
+}
+@media (max-width: 720px) {
+  .revisions { padding-left: 20px; padding-right: 20px; }
+}
+</style>
+
+<!-- ═══════════════════════════════════════  DELIVERS  ═══════════════════════════════════════ -->
+<section class="delivers">
+  <div class="shell">
+    <div class="heading-block">
+      <span class="eyebrow"><span class="dot"></span> What that means</span>
+      <h2>More directions.<br>Faster iterations.<br><em>Files that ship.</em></h2>
+      <p>The AI-augmented model isn't about doing less — it's about doing more of what matters, and shipping the rest cleanly.</p>
+    </div>
+
+    <div class="delivers-list">
+      <div class="delivers-row">
+        <div class="big"><em>3×</em></div>
+        <div>
+          <div class="title">More concept directions</div>
+        </div>
+        <div class="copy">Three to five strategic territories per round, not one safe bet. Pitch with options that actually compete.</div>
+      </div>
+      <div class="delivers-row">
+        <div class="big"><em>5×</em></div>
+        <div>
+          <div class="title">Faster iterations</div>
+        </div>
+        <div class="copy">AI-augmented tooling turns feedback into revision briefs the same day. The schedule belongs to manufacturing, not creative.</div>
+      </div>
+      <div class="delivers-row">
+        <div class="big">100<em>%</em></div>
+        <div>
+          <div class="title">Production-ready handoff</div>
+        </div>
+        <div class="copy">Native dielines, correct profiles, spot specs, swatch books. Nothing to fix at prepress.</div>
+      </div>
+      <div class="delivers-row">
+        <div class="big">1<em>/3</em></div>
+        <div>
+          <div class="title">The cost of a large agency</div>
+        </div>
+        <div class="copy">No account layer. No process tax. Senior thinking at the price of a freelance team, plus the structure of a studio.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════  SERVICES / WHAT WE DO  ═══════════════════════════════════════ -->
+<section class="services" id="services">
+  <div class="services-shell">
+    <div class="services-intro">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> What we do</span>
+        <h2>Packaging-led.<br>Brand-aware. <em>Production-fluent.</em></h2>
+      </div>
+      <p class="lead">Six disciplines that orbit a single centre of gravity: helping packaging manufacturers win the work, then ship it clean.</p>
+    </div>
+
+    <div class="services-grid">
+      <article class="service">
+        <div class="service-num">01 /</div>
+        <div class="service-body">
+          <h3>Packaging design</h3>
+          <p>Structural and surface design for food, beverage, beauty, supplements, and luxury — dieline to shelf.</p>
+          <div class="service-list">
+            <span>— Structural concepting</span>
+            <span>— Range architecture</span>
+            <span>— Surface design</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="service">
+        <div class="service-num">02 /</div>
+        <div class="service-body">
+          <h3>Brand identity</h3>
+          <p>Logo, colour, typography, voice — built as a system that scales across the full SKU lineup and ages well in market.</p>
+          <div class="service-list">
+            <span>— Mark &amp; wordmark</span>
+            <span>— Identity system</span>
+            <span>— Guidelines</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="service">
+        <div class="service-num">03 /</div>
+        <div class="service-body">
+          <h3>Production artwork</h3>
+          <p>Native dielines, separations, embellishment specs, swatch books. Press-ready files engineered for your line.</p>
+          <div class="service-list">
+            <span>— Dieline mechanicals</span>
+            <span>— Pre-press handoff</span>
+            <span>— Embellishment specs</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="service">
+        <div class="service-num">04 /</div>
+        <div class="service-body">
+          <h3>Pitch &amp; sell-in decks</h3>
+          <p>The deck that wins the brief. Strategy narrative, concept boards, and rendered mocks — ready for the client meeting.</p>
+          <div class="service-list">
+            <span>— Concept boards</span>
+            <span>— 3D renders &amp; mocks</span>
+            <span>— Strategy narrative</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="service">
+        <div class="service-num">05 /</div>
+        <div class="service-body">
+          <h3>Naming &amp; copy</h3>
+          <p>Product names, range nomenclature, on-pack copy, claim hierarchy — language that pulls its weight on shelf.</p>
+          <div class="service-list">
+            <span>— Product naming</span>
+            <span>— On-pack copy</span>
+            <span>— Range nomenclature</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="service">
+        <div class="service-num">06 /</div>
+        <div class="service-body">
+          <h3>Brand extensions</h3>
+          <p>When the win opens a door — websites, social systems, retail collateral. The brand carries beyond the pack.</p>
+          <div class="service-list">
+            <span>— Web &amp; e-commerce</span>
+            <span>— Social systems</span>
+            <span>— Retail &amp; print</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════  FOR MANUFACTURERS  ═══════════════════════════════════════ -->
+<section class="manufacturers" id="manufacturers">
+  <div class="manufacturers-card">
+    <div class="manufacturers-left">
+      <span class="eyebrow"><span class="dot"></span> Built for manufacturers</span>
+      <h2>Your clients' projects, <em>easier to win and faster to close.</em></h2>
+      <p>We don't sell design to brands. We partner with the packaging manufacturers who already have the relationship — and give you a creative engine that closes the loop.</p>
+      <p>From early sell-in to final press-ready files, Spazio operates as a creative arm of your business: white-label, on-call, and engineered around your production reality.</p>
+    </div>
+
+    <div class="benefits">
+      <div class="benefit">
+        <div class="benefit-icon">i.</div>
+        <div>
+          <h4>Win briefs without a creative gap.</h4>
+          <p>Pitch with rendered concepts and a strategic narrative — without taking on the headcount or the retainer.</p>
+        </div>
+      </div>
+      <div class="benefit">
+        <div class="benefit-icon">ii.</div>
+        <div>
+          <h4>Close projects faster.</h4>
+          <p>Files arrive on your dielines, profiled to your press, with the embellishment specs your prepress team needs.</p>
+        </div>
+      </div>
+      <div class="benefit">
+        <div class="benefit-icon">iii.</div>
+        <div>
+          <h4>White-label or co-branded.</h4>
+          <p>Show up as your studio, our studio, or somewhere between. You set the relationship with the end client.</p>
+        </div>
+      </div>
+      <div class="benefit">
+        <div class="benefit-icon">iv.</div>
+        <div>
+          <h4>One creative partner, every brief.</h4>
+          <p>Across categories and clients. Consistent team, consistent quality, consistent speed.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════  MANIFESTO  ═══════════════════════════════════════ -->
+<section class="manifesto">
+  <div class="manifesto-inner">
+    <span class="eyebrow"><span class="dot"></span> Why we exist</span>
+    <blockquote>The best packaging never reached the shelf because <em>the creative process couldn't keep up</em> with the manufacturing one. We built Spazio to close that gap.</blockquote>
+    <div class="manifesto-attr">
+      <span class="line"></span>
+      <span class="text">Spazio Studio — est. 2023</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════  CTA  ═══════════════════════════════════════ -->
+<section class="cta" id="contact">
+  <div class="cta-inner">
+    <span class="eyebrow"><span class="dot"></span> Start a project</span>
+    <h2>Send us the brief.<br>We'll respond with<br><em>directions,</em> not delay.</h2>
+
+    <div class="cta-actions">
+      <a href="#" class="btn-light" onclick="openBriefModal(event)"><span class="__cf_email__" data-cfemail="d9b1b099aaa9b8a3b0b6beabb8a9b1b0baaaf7bab6b4">[email&#160;protected]</span></a>
+      <a href="#" class="btn-light-ghost" onclick="openBriefModal(event)">Or build a brief in the form →</a>
+    </div>
+
+    <div class="cta-meta">
+      <div class="cta-meta-item">
+        <div class="label">Engagement</div>
+        <div class="value">Per-project or retained</div>
+      </div>
+      <div class="cta-meta-item">
+        <div class="label">Working model</div>
+        <div class="value">White-label or co-branded</div>
+      </div>
+      <div class="cta-meta-item">
+        <div class="label">Direct contact</div>
+        <div class="value">No account layer</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════  FOOTER  ═══════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">S P A Z I O<span>.</span></div>
+      <p>A cultural creative partner that moves at the speed of manufacturing. AI-augmented workflows, production-fluent files, no agency overhead.</p>
+      <span class="status">Currently booking new partners</span>
+    </div>
+    <div class="footer-col">
+      <div class="title">Studio</div>
+      <ul>
+        <li><a href="#how">How we work</a></li>
+        <li><a href="Our Work.html">Our work</a></li>
+        <li><a href="#services">What we do</a></li>
+        <li><a href="#manufacturers">For manufacturers</a></li>
+        <li><a href="#" onclick="openBriefModal(event)">Start a project</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="title">Disciplines</div>
+      <ul>
+        <li><a href="#services">Packaging</a></li>
+        <li><a href="#services">Identity</a></li>
+        <li><a href="#services">Production artwork</a></li>
+        <li><a href="#services">Pitch decks</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="title">Contact</div>
+      <ul>
+        <li><a href="/cdn-cgi/l/email-protection#432b2a03303322392a2c243122332b2a20306d202c2e"><span class="__cf_email__" data-cfemail="2e46476e5d5e4f544741495c4f5e46474d5d004d4143">[email&#160;protected]</span></a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">Are.na</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Spazio Studio. All rights reserved.</span>
+    <span>The space between product and person.</span>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════  BRIEF MODAL  ═══════════════════════════════════════ -->
+<div id="brief-modal" class="brief-modal" aria-hidden="true">
+  <div class="brief-modal-overlay" onclick="closeBriefModal()"></div>
+  <div class="brief-modal-inner" role="dialog" aria-modal="true" aria-labelledby="brief-modal-title">
+
+    <header class="bm-header">
+      <div class="bm-logo">S P A Z I O<span>.</span></div>
+      <div class="bm-progress">
+        <span class="bm-progress-label">Build a brief</span>
+        <div class="bm-progress-bar"><div class="bm-progress-fill" id="bm-progress-fill"></div></div>
+        <span class="bm-progress-text" id="bm-progress-text">0%</span>
+      </div>
+      <button class="bm-close" onclick="closeBriefModal()" aria-label="Close">✕</button>
+    </header>
+
+    <!-- FORM VIEW -->
+    <div class="bm-body" id="bm-form-view">
+
+      <div class="bm-intro">
+        <span class="eyebrow"><span class="dot"></span> Start a project</span>
+        <h2 id="brief-modal-title" class="bm-title">Tell us what you're <em>making.</em></h2>
+        <p class="bm-sub">Fill this in once. We'll structure it into a proper creative brief — ready for the studio in seconds, ready for you to send to anyone in your team.</p>
+      </div>
+
+      <form id="brief-form" onsubmit="generateBrief(event)">
+
+        <!-- 01 Project basics -->
+        <fieldset class="bm-section">
+          <legend class="bm-section-head">
+            <span class="bm-section-num">01</span>
+            <span class="bm-section-title">Project basics</span>
+            <span class="bm-section-line"></span>
+          </legend>
+
+          <div class="bm-field bm-full">
+            <label>What are we designing?<span class="bm-req">*</span></label>
+            <div class="bm-pills" data-name="discipline" data-required="1">
+              <button type="button" class="bm-pill" data-value="Packaging design">Packaging design</button>
+              <button type="button" class="bm-pill" data-value="Brand identity">Brand identity</button>
+              <button type="button" class="bm-pill" data-value="Production artwork">Production artwork</button>
+              <button type="button" class="bm-pill" data-value="Pitch &amp; sell-in deck">Pitch / sell-in deck</button>
+              <button type="button" class="bm-pill" data-value="Naming &amp; copy">Naming &amp; copy</button>
+              <button type="button" class="bm-pill" data-value="Website">Website</button>
+              <button type="button" class="bm-pill" data-value="Social / campaign">Social / campaign</button>
+              <button type="button" class="bm-pill" data-value="Other">Other</button>
+            </div>
+          </div>
+
+          <div class="bm-row">
+            <div class="bm-field">
+              <label>Project reference name</label>
+              <input type="text" name="project_ref" placeholder="e.g. Oat Milk Relaunch — Q3">
+            </div>
+            <div class="bm-field">
+              <label>One-line description<span class="bm-req">*</span></label>
+              <input type="text" name="one_liner" required placeholder="e.g. New gin range packaging — 3 SKUs">
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- 02 Client & contact -->
+        <fieldset class="bm-section">
+          <legend class="bm-section-head">
+            <span class="bm-section-num">02</span>
+            <span class="bm-section-title">Client &amp; contact</span>
+            <span class="bm-section-line"></span>
+          </legend>
+
+          <div class="bm-row">
+            <div class="bm-field">
+              <label>Your name<span class="bm-req">*</span></label>
+              <input type="text" name="contact_name" required placeholder="e.g. Sarah Mitchell">
+            </div>
+            <div class="bm-field">
+              <label>Your email<span class="bm-req">*</span></label>
+              <input type="email" name="contact_email" required placeholder="sarah@manufacturer.com">
+            </div>
+          </div>
+
+          <div class="bm-row">
+            <div class="bm-field">
+              <label>Your company / manufacturer</label>
+              <input type="text" name="company" placeholder="e.g. Apex Packaging Group">
+            </div>
+            <div class="bm-field">
+              <label>End client / brand</label>
+              <input type="text" name="end_client" placeholder="e.g. Vela Spirits">
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- 03 Product / brand -->
+        <fieldset class="bm-section">
+          <legend class="bm-section-head">
+            <span class="bm-section-num">03</span>
+            <span class="bm-section-title">Product &amp; category</span>
+            <span class="bm-section-line"></span>
+          </legend>
+
+          <div class="bm-row">
+            <div class="bm-field">
+              <label>Category</label>
+              <select name="category">
+                <option value="">Select…</option>
+                <option>Food &amp; beverage</option>
+                <option>Beauty &amp; personal care</option>
+                <option>Supplements &amp; wellness</option>
+                <option>Household &amp; cleaning</option>
+                <option>Pet care</option>
+                <option>Spirits &amp; wine</option>
+                <option>Luxury goods</option>
+                <option>Tech &amp; electronics</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="bm-field">
+              <label>SKU count</label>
+              <input type="text" name="sku_count" placeholder="e.g. 3, or 12 across 4 ranges">
+            </div>
+          </div>
+
+          <div class="bm-row" data-pkg-only>
+            <div class="bm-field">
+              <label>Pack format</label>
+              <select name="pack_format">
+                <option value="">Select…</option>
+                <option>Carton / folding box</option>
+                <option>Label (bottle / jar)</option>
+                <option>Flexible pouch</option>
+                <option>Rigid box</option>
+                <option>Sleeve / wrap</option>
+                <option>Tin / metal</option>
+                <option>Corrugated shipper</option>
+                <option>Multiple / mixed</option>
+              </select>
+            </div>
+            <div class="bm-field">
+              <label>Print process</label>
+              <select name="print_process">
+                <option value="">Select…</option>
+                <option>Offset litho</option>
+                <option>Digital</option>
+                <option>Flexography</option>
+                <option>Screen print</option>
+                <option>Gravure</option>
+                <option>TBC</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="bm-row" data-pkg-only>
+            <div class="bm-field">
+              <label>Substrate / material</label>
+              <input type="text" name="substrate" placeholder="e.g. SBS 300gsm, white kraft, PET">
+            </div>
+            <div class="bm-field">
+              <label>Embellishments / finishes</label>
+              <input type="text" name="finishes" placeholder="e.g. spot UV, soft-touch, foil, emboss">
+            </div>
+          </div>
+
+          <div class="bm-field bm-full">
+            <label>Mandatories (logos, legal, certs, barcodes)</label>
+            <textarea name="mandatories" rows="2" placeholder="e.g. ABV %, fair trade mark, recycle symbol, EAN-13…"></textarea>
+          </div>
+        </fieldset>
+
+        <!-- 04 Audience -->
+        <fieldset class="bm-section">
+          <legend class="bm-section-head">
+            <span class="bm-section-num">04</span>
+            <span class="bm-section-title">Audience &amp; market</span>
+            <span class="bm-section-line"></span>
+          </legend>
+
+          <div class="bm-field bm-full">
+            <label>Target audience<span class="bm-req">*</span></label>
+            <input type="text" name="audience" required placeholder="e.g. Health-conscious women 28–45, urban, premium grocery">
+          </div>
+
+          <div class="bm-row">
+            <div class="bm-field">
+              <label>Price positioning</label>
+              <div class="bm-pills bm-pills-single" data-name="positioning">
+                <button type="button" class="bm-pill" data-value="Budget">Budget</button>
+                <button type="button" class="bm-pill" data-value="Mid-market">Mid-market</button>
+                <button type="button" class="bm-pill" data-value="Premium">Premium</button>
+                <button type="button" class="bm-pill" data-value="Luxury">Luxury</button>
+              </div>
+            </div>
+            <div class="bm-field">
+              <label>Where will it appear?</label>
+              <input type="text" name="channels" placeholder="e.g. Whole Foods shelf, DTC, Instagram">
+            </div>
+          </div>
+
+          <div class="bm-field bm-full">
+            <label>Competitors / market references</label>
+            <input type="text" name="competitors" placeholder="e.g. Oatly, Aesop, Hendrick's">
+          </div>
+        </fieldset>
+
+        <!-- 05 Direction -->
+        <fieldset class="bm-section">
+          <legend class="bm-section-head">
+            <span class="bm-section-num">05</span>
+            <span class="bm-section-title">Creative direction</span>
+            <span class="bm-section-line"></span>
+          </legend>
+
+          <div class="bm-field bm-full">
+            <label>Tone &amp; personality <span class="bm-hint">(select all that apply)</span></label>
+            <div class="bm-pills" data-name="tone">
+              <button type="button" class="bm-pill" data-value="Bold &amp; graphic">Bold</button>
+              <button type="button" class="bm-pill" data-value="Clean &amp; minimal">Minimal</button>
+              <button type="button" class="bm-pill" data-value="Warm &amp; natural">Warm</button>
+              <button type="button" class="bm-pill" data-value="Luxurious">Luxurious</button>
+              <button type="button" class="bm-pill" data-value="Playful">Playful</button>
+              <button type="button" class="bm-pill" data-value="Heritage">Heritage</button>
+              <button type="button" class="bm-pill" data-value="Edgy">Edgy</button>
+              <button type="button" class="bm-pill" data-value="Technical">Technical</button>
+              <button type="button" class="bm-pill" data-value="Editorial">Editorial</button>
+              <button type="button" class="bm-pill" data-value="Crafted">Crafted</button>
+            </div>
+          </div>
+
+          <div class="bm-row">
+            <div class="bm-field">
+              <label>Colour direction</label>
+              <input type="text" name="colours" placeholder="e.g. Earth tones, avoid blue">
+            </div>
+            <div class="bm-field">
+              <label>Things to avoid</label>
+              <input type="text" name="avoid" placeholder="e.g. No gradients, no script type">
+            </div>
+          </div>
+
+          <div class="bm-field bm-full">
+            <label>Visual references / look &amp; feel</label>
+            <textarea name="references" rows="2" placeholder="Brands, campaigns, anything that captures the feel. URLs welcome."></textarea>
+          </div>
+        </fieldset>
+
+        <!-- 06 Timeline & budget -->
+        <fieldset class="bm-section">
+          <legend class="bm-section-head">
+            <span class="bm-section-num">06</span>
+            <span class="bm-section-title">Timeline &amp; budget</span>
+            <span class="bm-section-line"></span>
+          </legend>
+
+          <div class="bm-row bm-row-3">
+            <div class="bm-field">
+              <label>Concepts needed by</label>
+              <input type="text" name="deadline_concepts" placeholder="e.g. 14 Jan">
+            </div>
+            <div class="bm-field">
+              <label>Final delivery by</label>
+              <input type="text" name="deadline_final" placeholder="e.g. 31 Jan">
+            </div>
+            <div class="bm-field">
+              <label>Budget range</label>
+              <select name="budget">
+                <option value="">Select…</option>
+                <option>Under $5,000</option>
+                <option>$5,000 – $10,000</option>
+                <option>$10,000 – $25,000</option>
+                <option>$25,000 – $50,000</option>
+                <option>$50,000+</option>
+                <option>TBC</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="bm-field bm-full">
+            <label>Anything else we should know?</label>
+            <textarea name="extra" rows="3" placeholder="Constraints, context, things mentioned in conversation, internal politics, anything."></textarea>
+          </div>
+        </fieldset>
+
+        <div class="bm-submit">
+          <button type="submit" class="bm-generate" id="bm-generate">
+            <span class="bm-gen-label">Generate creative brief</span>
+            <span class="bm-gen-arrow">→</span>
+          </button>
+          <p class="bm-note">We'll structure your inputs into a proper creative brief — strategic context, design objectives, deliverables, open questions. Ready in ~10 seconds.</p>
+        </div>
+      </form>
+    </div>
+
+    <!-- OUTPUT VIEW -->
+    <div class="bm-body bm-output-view" id="bm-output-view" hidden>
+      <div class="bm-output-head">
+        <div>
+          <span class="eyebrow"><span class="dot"></span> Creative brief</span>
+          <h2 class="bm-title" id="bm-output-title">Generating<span class="bm-dots"></span></h2>
+          <div class="bm-output-meta" id="bm-output-meta"></div>
+        </div>
+        <div class="bm-output-actions">
+          <button type="button" class="bm-action" onclick="backToForm()">← Edit inputs</button>
+          <button type="button" class="bm-action" onclick="copyBrief()" id="bm-copy">Copy</button>
+          <button type="button" class="bm-action" onclick="downloadBrief()">Download .md</button>
+          <button type="button" class="bm-action bm-action-primary" onclick="sendBrief()">Send to Spazio</button>
+        </div>
+      </div>
+
+      <div class="bm-output" id="bm-output">
+        <div class="bm-loading">
+          <div class="bm-loading-bar"><div class="bm-loading-fill"></div></div>
+          <p>Structuring your brief…</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<style>
+/* ─────────────────────────────────────────  BRIEF MODAL  ───────────────────────────────────────── */
+.brief-modal {
+  position: fixed; inset: 0; z-index: 1000;
+  display: none;
+  align-items: stretch;
+  justify-content: center;
+}
+.brief-modal.open { display: flex; }
+.brief-modal-overlay {
+  position: absolute; inset: 0;
+  background: rgba(28,25,23,0.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: bmFade 0.25s ease;
+}
+@keyframes bmFade { from { opacity: 0; } }
+
+.brief-modal-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 860px;
+  background: var(--paper);
+  margin: 24px auto;
+  border-radius: 4px;
+  box-shadow: 0 30px 80px rgba(28,25,23,0.3);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 48px);
+  overflow: hidden;
+  animation: bmSlide 0.35s cubic-bezier(.2,.7,.2,1);
+}
+@keyframes bmSlide { from { transform: translateY(14px); opacity: 0; } }
+
+.bm-header {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 32px;
+  padding: 18px 28px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+.bm-logo {
+  font-family: var(--serif);
+  font-size: 18px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+.bm-logo span { color: var(--clay); }
+
+.bm-progress {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 360px;
+}
+.bm-progress-label, .bm-progress-text {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  white-space: nowrap;
+}
+.bm-progress-bar {
+  flex: 1;
+  height: 3px;
+  background: var(--paper3);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.bm-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--clay);
+  transition: width 0.3s ease;
+}
+
+.bm-close {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--paper2);
+  font-size: 13px;
+  color: var(--ink2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s;
+}
+.bm-close:hover { background: var(--ink); color: var(--paper); }
+
+.bm-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 40px 56px 56px;
+}
+
+.bm-intro {
+  margin-bottom: 40px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--line);
+}
+.bm-title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: 44px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin: 16px 0 14px;
+  color: var(--ink);
+}
+.bm-title em { font-style: italic; color: var(--clay); font-weight: 400; }
+.bm-sub {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink2);
+  max-width: 56ch;
+}
+
+.bm-section {
+  border: 0;
+  margin-bottom: 36px;
+}
+.bm-section-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+  width: 100%;
+}
+.bm-section-num {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--ink4);
+}
+.bm-section-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 17px;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+.bm-section-line {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.bm-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 18px; }
+.bm-row-3 { grid-template-columns: 1fr 1fr 1fr; }
+.bm-field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+.bm-field.bm-full { margin-bottom: 18px; }
+.bm-row .bm-field { margin-bottom: 0; }
+
+.bm-field label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.bm-field .bm-req { color: var(--clay); font-size: 13px; line-height: 1; }
+.bm-field .bm-hint {
+  font-family: var(--sans);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 11px;
+  color: var(--ink4);
+  font-weight: 400;
+}
+
+.bm-field input,
+.bm-field select,
+.bm-field textarea {
+  font-family: var(--sans);
+  font-size: 14.5px;
+  font-weight: 400;
+  color: var(--ink);
+  background: var(--paper2);
+  border: 1px solid var(--paper3);
+  border-radius: 3px;
+  padding: 12px 14px;
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.bm-field textarea { resize: vertical; min-height: 76px; line-height: 1.6; }
+.bm-field select {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 4 5-4' stroke='%2378716c' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 38px;
+}
+.bm-field input:focus,
+.bm-field select:focus,
+.bm-field textarea:focus {
+  border-color: var(--clay);
+  background: #fff;
+}
+.bm-field input.bm-invalid {
+  border-color: var(--clay);
+  background: rgba(181,69,27,0.04);
+}
+
+.bm-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.bm-pill {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ink2);
+  background: var(--paper2);
+  border: 1px solid var(--paper3);
+  border-radius: 40px;
+  padding: 7px 14px;
+  transition: all 0.15s;
+}
+.bm-pill:hover { border-color: var(--ink3); }
+.bm-pill.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.bm-submit {
+  margin-top: 36px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.bm-generate {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--paper);
+  background: var(--ink);
+  border-radius: 3px;
+  padding: 16px 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  transition: background 0.2s;
+}
+.bm-generate:hover { background: var(--clay); }
+.bm-generate:disabled { background: var(--ink4); cursor: not-allowed; }
+.bm-generate .bm-gen-arrow { font-size: 17px; transition: transform 0.2s; }
+.bm-generate:hover .bm-gen-arrow { transform: translateX(3px); }
+
+.bm-note {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ink3);
+  max-width: 38ch;
+}
+
+/* OUTPUT VIEW */
+.bm-output-view { padding-top: 32px; }
+.bm-output-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  padding-bottom: 28px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.bm-output-meta {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink4);
+  margin-top: 10px;
+}
+.bm-output-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.bm-action {
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink2);
+  background: transparent;
+  border: 1px solid var(--paper3);
+  border-radius: 3px;
+  padding: 9px 16px;
+  transition: all 0.15s;
+}
+.bm-action:hover { border-color: var(--ink); color: var(--ink); }
+.bm-action-primary { background: var(--clay); border-color: var(--clay); color: var(--paper); }
+.bm-action-primary:hover { background: var(--clay-deep); border-color: var(--clay-deep); color: var(--paper); }
+
+.bm-output {
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--ink2);
+  font-weight: 400;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 44px 52px;
+  min-height: 200px;
+}
+.bm-output.streaming { border-color: var(--clay); }
+.bm-output h1, .bm-output h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  margin: 28px 0 12px;
+  line-height: 1.15;
+}
+.bm-output h1 { font-size: 26px; }
+.bm-output h2 {
+  font-size: 19px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.bm-output h2:first-child, .bm-output h1:first-child { margin-top: 0; }
+.bm-output h3 {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+  margin: 22px 0 8px;
+}
+.bm-output p { margin: 0 0 14px; }
+.bm-output strong { font-weight: 600; color: var(--ink); }
+.bm-output em { font-family: var(--serif); font-style: italic; font-size: 1.05em; color: var(--ink); }
+.bm-output ul, .bm-output ol { padding-left: 22px; margin: 4px 0 16px; }
+.bm-output li { margin-bottom: 6px; }
+.bm-output hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+.bm-output code {
+  font-family: var(--mono);
+  font-size: 12px;
+  background: var(--paper2);
+  padding: 2px 6px;
+  border-radius: 3px;
+  color: var(--clay);
+}
+
+.bm-loading {
+  text-align: center;
+  padding: 40px 20px;
+}
+.bm-loading-bar {
+  max-width: 200px;
+  margin: 0 auto 18px;
+  height: 2px;
+  background: var(--paper2);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+.bm-loading-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--clay);
+  width: 30%;
+  animation: bmLoad 1.4s ease-in-out infinite;
+}
+@keyframes bmLoad {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(400%); }
+}
+.bm-loading p {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink3);
+}
+
+.bm-dots::after {
+  content: '';
+  display: inline-block;
+  width: 0.4em;
+  animation: bmDots 1.2s steps(4,end) infinite;
+}
+@keyframes bmDots {
+  0%   { content: ''; }
+  25%  { content: '.'; }
+  50%  { content: '..'; }
+  75%  { content: '...'; }
+  100% { content: ''; }
+}
+
+@media (max-width: 720px) {
+  .brief-modal-inner { margin: 0; border-radius: 0; max-height: 100vh; max-width: 100%; }
+  .bm-header { padding: 14px 18px; gap: 16px; }
+  .bm-progress { display: none; }
+  .bm-body { padding: 28px 22px 40px; }
+  .bm-title { font-size: 32px; }
+  .bm-row, .bm-row-3 { grid-template-columns: 1fr; gap: 14px; }
+  .bm-output { padding: 28px 22px; }
+  .bm-output-head { flex-direction: column; align-items: flex-start; }
+}
+</style>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ─────────────  MODAL OPEN/CLOSE  ─────────────
+const briefModal = document.getElementById('brief-modal');
+const briefForm = document.getElementById('brief-form');
+let lastFocused = null;
+
+function openBriefModal(e) {
+  if (e) e.preventDefault();
+  lastFocused = document.activeElement;
+  briefModal.classList.add('open');
+  briefModal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  // Reset to form view
+  document.getElementById('bm-form-view').hidden = false;
+  document.getElementById('bm-output-view').hidden = true;
+  setTimeout(() => {
+    const firstField = briefModal.querySelector('input, button.bm-pill');
+    if (firstField) firstField.focus();
+  }, 50);
+  updateProgress();
+}
+function closeBriefModal() {
+  briefModal.classList.remove('open');
+  briefModal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+  if (lastFocused) lastFocused.focus();
+}
+window.openBriefModal = openBriefModal;
+window.closeBriefModal = closeBriefModal;
+
+// Auto-open when arriving from another page with ?openBrief=1
+if (new URLSearchParams(window.location.search).get('openBrief') === '1') {
+  setTimeout(() => openBriefModal(), 100);
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && briefModal.classList.contains('open')) closeBriefModal();
+});
+
+// ─────────────  PILL GROUPS  ─────────────
+document.querySelectorAll('.bm-pills').forEach(group => {
+  const isSingle = group.classList.contains('bm-pills-single');
+  group.addEventListener('click', (e) => {
+    const pill = e.target.closest('.bm-pill');
+    if (!pill) return;
+    if (isSingle) {
+      group.querySelectorAll('.bm-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+    } else {
+      pill.classList.toggle('active');
+    }
+    updateProgress();
+    // Show/hide packaging-specific fields
+    if (group.dataset.name === 'discipline') togglePackagingFields();
+  });
+});
+
+function getPillValues(name) {
+  const group = document.querySelector(`.bm-pills[data-name="${name}"]`);
+  if (!group) return [];
+  return [...group.querySelectorAll('.bm-pill.active')].map(p => p.dataset.value.replace(/&amp;/g,'&'));
+}
+
+function togglePackagingFields() {
+  const discs = getPillValues('discipline');
+  const isPkg = discs.some(d => /packaging|production artwork/i.test(d));
+  document.querySelectorAll('[data-pkg-only]').forEach(row => {
+    row.style.display = isPkg ? '' : 'none';
+  });
+}
+togglePackagingFields();
+
+// ─────────────  PROGRESS  ─────────────
+const REQUIRED_KEYS = ['discipline','one_liner','contact_name','contact_email','audience'];
+
+function updateProgress() {
+  const fd = new FormData(briefForm);
+  const allFields = [...briefForm.querySelectorAll('input, select, textarea')];
+  const filled = allFields.filter(el => el.value && el.value.trim()).length;
+  const total = allFields.length;
+  const pillsFilled = document.querySelectorAll('.bm-pills').length;
+  const pillsActive = [...document.querySelectorAll('.bm-pills')].filter(g => g.querySelector('.bm-pill.active')).length;
+  const pct = Math.round(((filled + pillsActive) / (total + pillsFilled)) * 100);
+  document.getElementById('bm-progress-fill').style.width = pct + '%';
+  document.getElementById('bm-progress-text').textContent = pct + '%';
+}
+briefForm.addEventListener('input', updateProgress);
+
+// ─────────────  GATHER + GENERATE  ─────────────
+let generatedBrief = '';
+let briefMeta = {};
+
+function gatherFormData() {
+  const fd = new FormData(briefForm);
+  const data = {};
+  for (const [k, v] of fd.entries()) data[k] = v;
+  data.discipline = getPillValues('discipline').join(', ');
+  data.tone = getPillValues('tone').join(', ');
+  data.positioning = getPillValues('positioning')[0] || '';
+  return data;
+}
+
+function validateForm(data) {
+  let firstInvalid = null;
+  briefForm.querySelectorAll('.bm-invalid').forEach(el => el.classList.remove('bm-invalid'));
+  if (!data.discipline) {
+    const el = document.querySelector('.bm-pills[data-name="discipline"]');
+    el.classList.add('bm-invalid');
+    if (!firstInvalid) firstInvalid = el;
+  }
+  ['one_liner','contact_name','contact_email','audience'].forEach(key => {
+    const el = briefForm.querySelector(`[name="${key}"]`);
+    if (el && !el.value.trim()) {
+      el.classList.add('bm-invalid');
+      if (!firstInvalid) firstInvalid = el;
+    }
+  });
+  if (firstInvalid) firstInvalid.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  return !firstInvalid;
+}
+
+function buildPrompt(d) {
+  const lines = [
+    `You are a senior creative strategist at Spazio — a packaging-led design studio that partners with manufacturers and moves at the speed of manufacturing. Spazio uses AI-augmented workflows to deliver more concept directions, faster iterations, and production-ready files.`,
+    ``,
+    `A potential partner has filled in our intake form. Take their inputs and produce a tight, well-structured internal creative brief that the studio can act on immediately.`,
+    ``,
+    `# INPUTS`,
+    ``,
+    `## Project basics`,
+    `- Discipline: ${d.discipline || 'Not specified'}`,
+    `- Project reference: ${d.project_ref || 'Not provided'}`,
+    `- One-line description: ${d.one_liner || 'Not provided'}`,
+    ``,
+    `## Client`,
+    `- Contact: ${d.contact_name || ''} (${d.contact_email || ''})`,
+    `- Company / manufacturer: ${d.company || 'Not provided'}`,
+    `- End client / brand: ${d.end_client || 'Not provided'}`,
+    ``,
+    `## Product`,
+    `- Category: ${d.category || 'Not specified'}`,
+    `- SKU count: ${d.sku_count || 'Not specified'}`,
+    `- Pack format: ${d.pack_format || 'N/A'}`,
+    `- Print process: ${d.print_process || 'N/A'}`,
+    `- Substrate: ${d.substrate || 'N/A'}`,
+    `- Embellishments: ${d.finishes || 'N/A'}`,
+    `- Mandatories: ${d.mandatories || 'None specified'}`,
+    ``,
+    `## Audience & market`,
+    `- Audience: ${d.audience || 'Not specified'}`,
+    `- Positioning: ${d.positioning || 'Not specified'}`,
+    `- Channels: ${d.channels || 'Not specified'}`,
+    `- Competitors / references: ${d.competitors || 'Not specified'}`,
+    ``,
+    `## Direction`,
+    `- Tone: ${d.tone || 'Not specified'}`,
+    `- Colour direction: ${d.colours || 'Open'}`,
+    `- Avoid: ${d.avoid || 'Nothing flagged'}`,
+    `- Visual references: ${d.references || 'None provided'}`,
+    ``,
+    `## Timeline & budget`,
+    `- Concepts by: ${d.deadline_concepts || 'TBC'}`,
+    `- Final delivery by: ${d.deadline_final || 'TBC'}`,
+    `- Budget: ${d.budget || 'TBC'}`,
+    ``,
+    `## Extra notes`,
+    `${d.extra || 'None'}`,
+    ``,
+    `# OUTPUT`,
+    ``,
+    `Write the creative brief in clean markdown. Use this exact structure with ## headings:`,
+    ``,
+    `## Project overview`,
+    `A 2-3 sentence summary that captures what we're making, for whom, and what success looks like.`,
+    ``,
+    `## Strategic context`,
+    `What's the commercial situation? Why does this project exist now? What does the manufacturer or end-client need to win?`,
+    ``,
+    `## Design objectives`,
+    `3-5 bullet points. Specific, action-oriented, measurable where possible.`,
+    ``,
+    `## Audience insight`,
+    `Who this is for and how they'll encounter the work. Tighten the audience descriptor into something useful for design decisions.`,
+    ``,
+    `## Creative direction hypotheses`,
+    `2-3 distinct creative territories the studio should explore in concept. Each one named, with a one-line rationale. These should be genuinely different, not three variants of the same idea.`,
+    ``,
+    `## Constraints & mandatories`,
+    `Hard requirements, legal/regulatory items, technical/production constraints. Bullet list.`,
+    ``,
+    `## Deliverables & timeline`,
+    `What's being delivered and by when. Map to Spazio's standard process: Day 0-1 brief, 2-4 directions, 5-9 development, 10-12 production-ready handoff. Adjust based on the inputs.`,
+    ``,
+    `## Open questions`,
+    `3-5 things to resolve in the kickoff call. Be specific. These should be the questions that, if answered, would let the studio start with no ambiguity.`,
+    ``,
+    `Tone: confident, sharp, short declarative sentences. No fluff. No filler. Use **bold** for emphasis on key terms. Use bullet lists where appropriate but don't over-list — prose where prose is better.`
+  ];
+  return lines.join('\n');
+}
+
+// ─────────────  MARKDOWN RENDERER (lightweight)  ─────────────
+function renderMarkdown(md) {
+  // Escape HTML
+  let html = md.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  // Headings
+  html = html.replace(/^###\s+(.+)$/gm, '<h3>$1</h3>');
+  html = html.replace(/^##\s+(.+)$/gm, '<h2>$1</h2>');
+  html = html.replace(/^#\s+(.+)$/gm, '<h1>$1</h1>');
+  // Bold / italic
+  html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  html = html.replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+  // Code
+  html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+  // Horizontal rule
+  html = html.replace(/^---+$/gm, '<hr>');
+  // Lists
+  html = html.replace(/(^|\n)((?:[ \t]*[-*+] .+\n?)+)/g, (_, lead, block) => {
+    const items = block.trim().split(/\n/).map(l => l.replace(/^[ \t]*[-*+]\s+/, ''));
+    return lead + '<ul>' + items.map(i => `<li>${i}</li>`).join('') + '</ul>';
+  });
+  html = html.replace(/(^|\n)((?:[ \t]*\d+\. .+\n?)+)/g, (_, lead, block) => {
+    const items = block.trim().split(/\n/).map(l => l.replace(/^[ \t]*\d+\.\s+/, ''));
+    return lead + '<ol>' + items.map(i => `<li>${i}</li>`).join('') + '</ol>';
+  });
+  // Paragraphs
+  html = html.split(/\n{2,}/).map(block => {
+    if (/^\s*<(h\d|ul|ol|hr|pre|blockquote)/.test(block)) return block;
+    if (!block.trim()) return '';
+    return '<p>' + block.replace(/\n/g,'<br>') + '</p>';
+  }).join('\n');
+  return html;
+}
+
+// ─────────────  GENERATE  ─────────────
+async function generateBrief(e) {
+  e.preventDefault();
+  const data = gatherFormData();
+  if (!validateForm(data)) return;
+
+  briefMeta = {
+    project: data.project_ref || data.one_liner || 'Untitled project',
+    contact: data.contact_name || '',
+    date: new Date().toLocaleDateString('en-US', { day:'numeric', month:'long', year:'numeric' })
+  };
+
+  // Switch to output view
+  document.getElementById('bm-form-view').hidden = true;
+  document.getElementById('bm-output-view').hidden = false;
+  document.getElementById('bm-output-title').innerHTML = 'Generating<span class="bm-dots"></span>';
+  document.getElementById('bm-output-meta').textContent = `${briefMeta.project} · ${briefMeta.date}`;
+  const out = document.getElementById('bm-output');
+  out.classList.add('streaming');
+  out.innerHTML = '<div class="bm-loading"><div class="bm-loading-bar"><div class="bm-loading-fill"></div></div><p>Structuring your brief…</p></div>';
+  document.querySelector('.brief-modal-inner').scrollTop = 0;
+
+  try {
+    const prompt = buildPrompt(data);
+    const response = await window.claude.complete(prompt);
+    generatedBrief = response.trim();
+    out.classList.remove('streaming');
+    out.innerHTML = renderMarkdown(generatedBrief);
+    document.getElementById('bm-output-title').innerHTML = 'Your creative brief.';
+  } catch (err) {
+    out.classList.remove('streaming');
+    out.innerHTML = `<p><strong>Couldn't generate the brief.</strong> Please try again, or send the details directly to <a href="mailto:hi@spaziographics.com">hi@spaziographics.com</a>.</p><p style="color:var(--ink4); font-size:12px; margin-top:16px;">Error: ${err.message || err}</p>`;
+    document.getElementById('bm-output-title').textContent = 'Something went wrong.';
+  }
+}
+window.generateBrief = generateBrief;
+
+function backToForm() {
+  document.getElementById('bm-form-view').hidden = false;
+  document.getElementById('bm-output-view').hidden = true;
+  document.querySelector('.brief-modal-inner').scrollTop = 0;
+}
+window.backToForm = backToForm;
+
+function copyBrief() {
+  if (!generatedBrief) return;
+  navigator.clipboard.writeText(generatedBrief).then(() => {
+    const btn = document.getElementById('bm-copy');
+    const orig = btn.textContent;
+    btn.textContent = 'Copied ✓';
+    setTimeout(() => btn.textContent = orig, 2000);
+  });
+}
+window.copyBrief = copyBrief;
+
+function downloadBrief() {
+  if (!generatedBrief) return;
+  const safeName = (briefMeta.project || 'spazio-brief').replace(/[^a-z0-9]+/gi,'-').toLowerCase();
+  const md = `# Creative brief — ${briefMeta.project}\n\n_Prepared by Spazio · ${briefMeta.date}_\n\n---\n\n${generatedBrief}\n`;
+  const blob = new Blob([md], { type: 'text/markdown' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `${safeName}-brief.md`;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+window.downloadBrief = downloadBrief;
+
+function sendBrief() {
+  if (!generatedBrief) return;
+  const subject = encodeURIComponent(`Spazio brief — ${briefMeta.project}`);
+  const body = encodeURIComponent(`Hi Spazio,\n\nGenerated a brief via the site. Details below.\n\n— ${briefMeta.contact}\n\n---\n\n${generatedBrief}`);
+  window.location.href = `mailto:hi@spaziographics.com?subject=${subject}&body=${body}`;
+}
+window.sendBrief = sendBrief;
+
+// Nav border shadow on scroll
+const nav = document.getElementById('main-nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 8);
+}, { passive: true });
+
+// Reveal on scroll
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+<!-- ═══════════════════════════════════════  TWEAKS PANEL  ═══════════════════════════════════════ -->
+<div id="spazio-tweaks-root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel">
+
+/* BEGIN USAGE */
+// tweaks-panel.jsx
+// Reusable Tweaks shell + form-control helpers.
+// Exports (to window): useTweaks, TweaksPanel, TweakSection, TweakRow, TweakSlider,
+//   TweakToggle, TweakRadio, TweakSelect, TweakText, TweakNumber, TweakColor, TweakButton.
+//
+// Owns the host protocol (listens for __activate_edit_mode / __deactivate_edit_mode,
+// posts __edit_mode_available / __edit_mode_set_keys / __edit_mode_dismissed) so
+// individual prototypes don't re-roll it. Ships a consistent set of controls so you
+// don't hand-draw <input type="range">, segmented radios, steppers, etc.
+//
+// Usage (in an HTML file that loads React + Babel):
+//
+//   const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+//     "primaryColor": "#D97757",
+//     "palette": ["#D97757", "#29261b", "#f6f4ef"],
+//     "fontSize": 16,
+//     "density": "regular",
+//     "dark": false
+//   }/*EDITMODE-END*/;
+//
+//   function App() {
+//     const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+//     return (
+//       <div style={{ fontSize: t.fontSize, color: t.primaryColor }}>
+//         Hello
+//         <TweaksPanel>
+//           <TweakSection label="Typography" />
+//           <TweakSlider label="Font size" value={t.fontSize} min={10} max={32} unit="px"
+//                        onChange={(v) => setTweak('fontSize', v)} />
+//           <TweakRadio  label="Density" value={t.density}
+//                        options={['compact', 'regular', 'comfy']}
+//                        onChange={(v) => setTweak('density', v)} />
+//           <TweakSection label="Theme" />
+//           <TweakColor  label="Primary" value={t.primaryColor}
+//                        options={['#D97757', '#2A6FDB', '#1F8A5B', '#7A5AE0']}
+//                        onChange={(v) => setTweak('primaryColor', v)} />
+//           <TweakColor  label="Palette" value={t.palette}
+//                        options={[['#D97757', '#29261b', '#f6f4ef'],
+//                                  ['#475569', '#0f172a', '#f1f5f9']]}
+//                        onChange={(v) => setTweak('palette', v)} />
+//           <TweakToggle label="Dark mode" value={t.dark}
+//                        onChange={(v) => setTweak('dark', v)} />
+//         </TweaksPanel>
+//       </div>
+//     );
+//   }
+//
+// TweakRadio is the segmented control for 2–3 short options (auto-falls-back to
+// TweakSelect past ~16/~10 chars per label); reach for TweakSelect directly when
+// options are many or long. For color tweaks always curate 3-4 options rather than
+// a free picker; an option can also be a whole 2–5 color palette (the stored value
+// is the array). The Tweak* controls are a floor, not a ceiling — build custom
+// controls inside the panel if a tweak calls for UI they don't cover.
+/* END USAGE */
+// ─────────────────────────────────────────────────────────────────────────────
+
+const __TWEAKS_STYLE = `
+  .twk-panel{position:fixed;right:16px;bottom:16px;z-index:2147483646;width:280px;
+    max-height:calc(100vh - 32px);display:flex;flex-direction:column;
+    transform:scale(var(--dc-inv-zoom,1));transform-origin:bottom right;
+    background:rgba(250,249,247,.78);color:#29261b;
+    -webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);
+    border:.5px solid rgba(255,255,255,.6);border-radius:14px;
+    box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 12px 40px rgba(0,0,0,.18);
+    font:11.5px/1.4 ui-sans-serif,system-ui,-apple-system,sans-serif;overflow:hidden}
+  .twk-hd{display:flex;align-items:center;justify-content:space-between;
+    padding:10px 8px 10px 14px;cursor:move;user-select:none}
+  .twk-hd b{font-size:12px;font-weight:600;letter-spacing:.01em}
+  .twk-x{appearance:none;border:0;background:transparent;color:rgba(41,38,27,.55);
+    width:22px;height:22px;border-radius:6px;cursor:default;font-size:13px;line-height:1}
+  .twk-x:hover{background:rgba(0,0,0,.06);color:#29261b}
+  .twk-body{padding:2px 14px 14px;display:flex;flex-direction:column;gap:10px;
+    overflow-y:auto;overflow-x:hidden;min-height:0;
+    scrollbar-width:thin;scrollbar-color:rgba(0,0,0,.15) transparent}
+  .twk-body::-webkit-scrollbar{width:8px}
+  .twk-body::-webkit-scrollbar-track{background:transparent;margin:2px}
+  .twk-body::-webkit-scrollbar-thumb{background:rgba(0,0,0,.15);border-radius:4px;
+    border:2px solid transparent;background-clip:content-box}
+  .twk-body::-webkit-scrollbar-thumb:hover{background:rgba(0,0,0,.25);
+    border:2px solid transparent;background-clip:content-box}
+  .twk-row{display:flex;flex-direction:column;gap:5px}
+  .twk-row-h{flex-direction:row;align-items:center;justify-content:space-between;gap:10px}
+  .twk-lbl{display:flex;justify-content:space-between;align-items:baseline;
+    color:rgba(41,38,27,.72)}
+  .twk-lbl>span:first-child{font-weight:500}
+  .twk-val{color:rgba(41,38,27,.5);font-variant-numeric:tabular-nums}
+
+  .twk-sect{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:rgba(41,38,27,.45);padding:10px 0 0}
+  .twk-sect:first-child{padding-top:0}
+
+  .twk-field{appearance:none;box-sizing:border-box;width:100%;min-width:0;height:26px;padding:0 8px;
+    border:.5px solid rgba(0,0,0,.1);border-radius:7px;
+    background:rgba(255,255,255,.6);color:inherit;font:inherit;outline:none}
+  .twk-field:focus{border-color:rgba(0,0,0,.25);background:rgba(255,255,255,.85)}
+  select.twk-field{padding-right:22px;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path fill='rgba(0,0,0,.5)' d='M0 0h10L5 6z'/></svg>");
+    background-repeat:no-repeat;background-position:right 8px center}
+
+  .twk-slider{appearance:none;-webkit-appearance:none;width:100%;height:4px;margin:6px 0;
+    border-radius:999px;background:rgba(0,0,0,.12);outline:none}
+  .twk-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
+    width:14px;height:14px;border-radius:50%;background:#fff;
+    border:.5px solid rgba(0,0,0,.12);box-shadow:0 1px 3px rgba(0,0,0,.2);cursor:default}
+  .twk-slider::-moz-range-thumb{width:14px;height:14px;border-radius:50%;
+    background:#fff;border:.5px solid rgba(0,0,0,.12);box-shadow:0 1px 3px rgba(0,0,0,.2);cursor:default}
+
+  .twk-seg{position:relative;display:flex;padding:2px;border-radius:8px;
+    background:rgba(0,0,0,.06);user-select:none}
+  .twk-seg-thumb{position:absolute;top:2px;bottom:2px;border-radius:6px;
+    background:rgba(255,255,255,.9);box-shadow:0 1px 2px rgba(0,0,0,.12);
+    transition:left .15s cubic-bezier(.3,.7,.4,1),width .15s}
+  .twk-seg.dragging .twk-seg-thumb{transition:none}
+  .twk-seg button{appearance:none;position:relative;z-index:1;flex:1;border:0;
+    background:transparent;color:inherit;font:inherit;font-weight:500;min-height:22px;
+    border-radius:6px;cursor:default;padding:4px 6px;line-height:1.2;
+    overflow-wrap:anywhere}
+
+  .twk-toggle{position:relative;width:32px;height:18px;border:0;border-radius:999px;
+    background:rgba(0,0,0,.15);transition:background .15s;cursor:default;padding:0}
+  .twk-toggle[data-on="1"]{background:#34c759}
+  .twk-toggle i{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;
+    background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+  .twk-toggle[data-on="1"] i{transform:translateX(14px)}
+
+  .twk-num{display:flex;align-items:center;box-sizing:border-box;min-width:0;height:26px;padding:0 0 0 8px;
+    border:.5px solid rgba(0,0,0,.1);border-radius:7px;background:rgba(255,255,255,.6)}
+  .twk-num-lbl{font-weight:500;color:rgba(41,38,27,.6);cursor:ew-resize;
+    user-select:none;padding-right:8px}
+  .twk-num input{flex:1;min-width:0;height:100%;border:0;background:transparent;
+    font:inherit;font-variant-numeric:tabular-nums;text-align:right;padding:0 8px 0 0;
+    outline:none;color:inherit;-moz-appearance:textfield}
+  .twk-num input::-webkit-inner-spin-button,.twk-num input::-webkit-outer-spin-button{
+    -webkit-appearance:none;margin:0}
+  .twk-num-unit{padding-right:8px;color:rgba(41,38,27,.45)}
+
+  .twk-btn{appearance:none;height:26px;padding:0 12px;border:0;border-radius:7px;
+    background:rgba(0,0,0,.78);color:#fff;font:inherit;font-weight:500;cursor:default}
+  .twk-btn:hover{background:rgba(0,0,0,.88)}
+  .twk-btn.secondary{background:rgba(0,0,0,.06);color:inherit}
+  .twk-btn.secondary:hover{background:rgba(0,0,0,.1)}
+
+  .twk-swatch{appearance:none;-webkit-appearance:none;width:56px;height:22px;
+    border:.5px solid rgba(0,0,0,.1);border-radius:6px;padding:0;cursor:default;
+    background:transparent;flex-shrink:0}
+  .twk-swatch::-webkit-color-swatch-wrapper{padding:0}
+  .twk-swatch::-webkit-color-swatch{border:0;border-radius:5.5px}
+  .twk-swatch::-moz-color-swatch{border:0;border-radius:5.5px}
+
+  .twk-chips{display:flex;gap:6px}
+  .twk-chip{position:relative;appearance:none;flex:1;min-width:0;height:46px;
+    padding:0;border:0;border-radius:6px;overflow:hidden;cursor:default;
+    box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.06);
+    transition:transform .12s cubic-bezier(.3,.7,.4,1),box-shadow .12s}
+  .twk-chip:hover{transform:translateY(-1px);
+    box-shadow:0 0 0 .5px rgba(0,0,0,.18),0 4px 10px rgba(0,0,0,.12)}
+  .twk-chip[data-on="1"]{box-shadow:0 0 0 1.5px rgba(0,0,0,.85),
+    0 2px 6px rgba(0,0,0,.15)}
+  .twk-chip>span{position:absolute;top:0;bottom:0;right:0;width:34%;
+    display:flex;flex-direction:column;box-shadow:-1px 0 0 rgba(0,0,0,.1)}
+  .twk-chip>span>i{flex:1;box-shadow:0 -1px 0 rgba(0,0,0,.1)}
+  .twk-chip>span>i:first-child{box-shadow:none}
+  .twk-chip svg{position:absolute;top:6px;left:6px;width:13px;height:13px;
+    filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+`;
+
+// ── useTweaks ───────────────────────────────────────────────────────────────
+// Single source of truth for tweak values. setTweak persists via the host
+// (__edit_mode_set_keys → host rewrites the EDITMODE block on disk).
+function useTweaks(defaults) {
+  const [values, setValues] = React.useState(defaults);
+  // Accepts either setTweak('key', value) or setTweak({ key: value, ... }) so a
+  // useState-style call doesn't write a "[object Object]" key into the persisted
+  // JSON block.
+  const setTweak = React.useCallback((keyOrEdits, val) => {
+    const edits = typeof keyOrEdits === 'object' && keyOrEdits !== null
+      ? keyOrEdits : { [keyOrEdits]: val };
+    setValues((prev) => ({ ...prev, ...edits }));
+    window.parent.postMessage({ type: '__edit_mode_set_keys', edits }, '*');
+    // Same-window signal so in-page listeners (deck-stage rail thumbnails)
+    // can react — the parent message only reaches the host, not peers.
+    window.dispatchEvent(new CustomEvent('tweakchange', { detail: edits }));
+  }, []);
+  return [values, setTweak];
+}
+
+// ── TweaksPanel ─────────────────────────────────────────────────────────────
+// Floating shell. Registers the protocol listener BEFORE announcing
+// availability — if the announce ran first, the host's activate could land
+// before our handler exists and the toolbar toggle would silently no-op.
+// The close button posts __edit_mode_dismissed so the host's toolbar toggle
+// flips off in lockstep; the host echoes __deactivate_edit_mode back which
+// is what actually hides the panel.
+function TweaksPanel({ title = 'Tweaks', children }) {
+  const [open, setOpen] = React.useState(false);
+  const dragRef = React.useRef(null);
+  const offsetRef = React.useRef({ x: 16, y: 16 });
+  const PAD = 16;
+
+  const clampToViewport = React.useCallback(() => {
+    const panel = dragRef.current;
+    if (!panel) return;
+    const w = panel.offsetWidth, h = panel.offsetHeight;
+    const maxRight = Math.max(PAD, window.innerWidth - w - PAD);
+    const maxBottom = Math.max(PAD, window.innerHeight - h - PAD);
+    offsetRef.current = {
+      x: Math.min(maxRight, Math.max(PAD, offsetRef.current.x)),
+      y: Math.min(maxBottom, Math.max(PAD, offsetRef.current.y)),
+    };
+    panel.style.right = offsetRef.current.x + 'px';
+    panel.style.bottom = offsetRef.current.y + 'px';
+  }, []);
+
+  React.useEffect(() => {
+    if (!open) return;
+    clampToViewport();
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', clampToViewport);
+      return () => window.removeEventListener('resize', clampToViewport);
+    }
+    const ro = new ResizeObserver(clampToViewport);
+    ro.observe(document.documentElement);
+    return () => ro.disconnect();
+  }, [open, clampToViewport]);
+
+  React.useEffect(() => {
+    const onMsg = (e) => {
+      const t = e?.data?.type;
+      if (t === '__activate_edit_mode') setOpen(true);
+      else if (t === '__deactivate_edit_mode') setOpen(false);
+    };
+    window.addEventListener('message', onMsg);
+    window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+    return () => window.removeEventListener('message', onMsg);
+  }, []);
+
+  const dismiss = () => {
+    setOpen(false);
+    window.parent.postMessage({ type: '__edit_mode_dismissed' }, '*');
+  };
+
+  const onDragStart = (e) => {
+    const panel = dragRef.current;
+    if (!panel) return;
+    const r = panel.getBoundingClientRect();
+    const sx = e.clientX, sy = e.clientY;
+    const startRight = window.innerWidth - r.right;
+    const startBottom = window.innerHeight - r.bottom;
+    const move = (ev) => {
+      offsetRef.current = {
+        x: startRight - (ev.clientX - sx),
+        y: startBottom - (ev.clientY - sy),
+      };
+      clampToViewport();
+    };
+    const up = () => {
+      window.removeEventListener('mousemove', move);
+      window.removeEventListener('mouseup', up);
+    };
+    window.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', up);
+  };
+
+  if (!open) return null;
+  return (
+    <>
+      <style>{__TWEAKS_STYLE}</style>
+      <div ref={dragRef} className="twk-panel" data-omelette-chrome=""
+           style={{ right: offsetRef.current.x, bottom: offsetRef.current.y }}>
+        <div className="twk-hd" onMouseDown={onDragStart}>
+          <b>{title}</b>
+          <button className="twk-x" aria-label="Close tweaks"
+                  onMouseDown={(e) => e.stopPropagation()}
+                  onClick={dismiss}>✕</button>
+        </div>
+        <div className="twk-body">
+          {children}
+        </div>
+      </div>
+    </>
+  );
+}
+
+// ── Layout helpers ──────────────────────────────────────────────────────────
+
+function TweakSection({ label, children }) {
+  return (
+    <>
+      <div className="twk-sect">{label}</div>
+      {children}
+    </>
+  );
+}
+
+function TweakRow({ label, value, children, inline = false }) {
+  return (
+    <div className={inline ? 'twk-row twk-row-h' : 'twk-row'}>
+      <div className="twk-lbl">
+        <span>{label}</span>
+        {value != null && <span className="twk-val">{value}</span>}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+// ── Controls ────────────────────────────────────────────────────────────────
+
+function TweakSlider({ label, value, min = 0, max = 100, step = 1, unit = '', onChange }) {
+  return (
+    <TweakRow label={label} value={`${value}${unit}`}>
+      <input type="range" className="twk-slider" min={min} max={max} step={step}
+             value={value} onChange={(e) => onChange(Number(e.target.value))} />
+    </TweakRow>
+  );
+}
+
+function TweakToggle({ label, value, onChange }) {
+  return (
+    <div className="twk-row twk-row-h">
+      <div className="twk-lbl"><span>{label}</span></div>
+      <button type="button" className="twk-toggle" data-on={value ? '1' : '0'}
+              role="switch" aria-checked={!!value}
+              onClick={() => onChange(!value)}><i /></button>
+    </div>
+  );
+}
+
+function TweakRadio({ label, value, options, onChange }) {
+  const trackRef = React.useRef(null);
+  const [dragging, setDragging] = React.useState(false);
+  // The active value is read by pointer-move handlers attached for the lifetime
+  // of a drag — ref it so a stale closure doesn't fire onChange for every move.
+  const valueRef = React.useRef(value);
+  valueRef.current = value;
+
+  // Segments wrap mid-word once per-segment width runs out. The track is
+  // ~248px (280 panel − 28 body pad − 4 seg pad), each button loses 12px
+  // to its own padding, and 11.5px system-ui averages ~6.3px/char — so 2
+  // options fit ~16 chars each, 3 fit ~10. Past that (or >3 options), fall
+  // back to a dropdown rather than wrap.
+  const labelLen = (o) => String(typeof o === 'object' ? o.label : o).length;
+  const maxLen = options.reduce((m, o) => Math.max(m, labelLen(o)), 0);
+  const fitsAsSegments = maxLen <= ({ 2: 16, 3: 10 }[options.length] ?? 0);
+  if (!fitsAsSegments) {
+    // <select> emits strings — map back to the original option value so the
+    // fallback stays type-preserving (numbers, booleans) like the segment path.
+    const resolve = (s) => {
+      const m = options.find((o) => String(typeof o === 'object' ? o.value : o) === s);
+      return m === undefined ? s : typeof m === 'object' ? m.value : m;
+    };
+    return <TweakSelect label={label} value={value} options={options}
+                        onChange={(s) => onChange(resolve(s))} />;
+  }
+  const opts = options.map((o) => (typeof o === 'object' ? o : { value: o, label: o }));
+  const idx = Math.max(0, opts.findIndex((o) => o.value === value));
+  const n = opts.length;
+
+  const segAt = (clientX) => {
+    const r = trackRef.current.getBoundingClientRect();
+    const inner = r.width - 4;
+    const i = Math.floor(((clientX - r.left - 2) / inner) * n);
+    return opts[Math.max(0, Math.min(n - 1, i))].value;
+  };
+
+  const onPointerDown = (e) => {
+    setDragging(true);
+    const v0 = segAt(e.clientX);
+    if (v0 !== valueRef.current) onChange(v0);
+    const move = (ev) => {
+      if (!trackRef.current) return;
+      const v = segAt(ev.clientX);
+      if (v !== valueRef.current) onChange(v);
+    };
+    const up = () => {
+      setDragging(false);
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  };
+
+  return (
+    <TweakRow label={label}>
+      <div ref={trackRef} role="radiogroup" onPointerDown={onPointerDown}
+           className={dragging ? 'twk-seg dragging' : 'twk-seg'}>
+        <div className="twk-seg-thumb"
+             style={{ left: `calc(2px + ${idx} * (100% - 4px) / ${n})`,
+                      width: `calc((100% - 4px) / ${n})` }} />
+        {opts.map((o) => (
+          <button key={o.value} type="button" role="radio" aria-checked={o.value === value}>
+            {o.label}
+          </button>
+        ))}
+      </div>
+    </TweakRow>
+  );
+}
+
+function TweakSelect({ label, value, options, onChange }) {
+  return (
+    <TweakRow label={label}>
+      <select className="twk-field" value={value} onChange={(e) => onChange(e.target.value)}>
+        {options.map((o) => {
+          const v = typeof o === 'object' ? o.value : o;
+          const l = typeof o === 'object' ? o.label : o;
+          return <option key={v} value={v}>{l}</option>;
+        })}
+      </select>
+    </TweakRow>
+  );
+}
+
+function TweakText({ label, value, placeholder, onChange }) {
+  return (
+    <TweakRow label={label}>
+      <input className="twk-field" type="text" value={value} placeholder={placeholder}
+             onChange={(e) => onChange(e.target.value)} />
+    </TweakRow>
+  );
+}
+
+function TweakNumber({ label, value, min, max, step = 1, unit = '', onChange }) {
+  const clamp = (n) => {
+    if (min != null && n < min) return min;
+    if (max != null && n > max) return max;
+    return n;
+  };
+  const startRef = React.useRef({ x: 0, val: 0 });
+  const onScrubStart = (e) => {
+    e.preventDefault();
+    startRef.current = { x: e.clientX, val: value };
+    const decimals = (String(step).split('.')[1] || '').length;
+    const move = (ev) => {
+      const dx = ev.clientX - startRef.current.x;
+      const raw = startRef.current.val + dx * step;
+      const snapped = Math.round(raw / step) * step;
+      onChange(clamp(Number(snapped.toFixed(decimals))));
+    };
+    const up = () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  };
+  return (
+    <div className="twk-num">
+      <span className="twk-num-lbl" onPointerDown={onScrubStart}>{label}</span>
+      <input type="number" value={value} min={min} max={max} step={step}
+             onChange={(e) => onChange(clamp(Number(e.target.value)))} />
+      {unit && <span className="twk-num-unit">{unit}</span>}
+    </div>
+  );
+}
+
+// Relative-luminance contrast pick — checkmarks drawn over a swatch need to
+// read on both #111 and #fafafa without per-option configuration. Hex input
+// only (#rgb / #rrggbb); named or rgb()/hsl() colors fall through to "light".
+function __twkIsLight(hex) {
+  const h = String(hex).replace('#', '');
+  const x = h.length === 3 ? h.replace(/./g, (c) => c + c) : h.padEnd(6, '0');
+  const n = parseInt(x.slice(0, 6), 16);
+  if (Number.isNaN(n)) return true;
+  const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  return r * 299 + g * 587 + b * 114 > 148000;
+}
+
+const __TwkCheck = ({ light }) => (
+  <svg viewBox="0 0 14 14" aria-hidden="true">
+    <path d="M3 7.2 5.8 10 11 4.2" fill="none" strokeWidth="2.2"
+          strokeLinecap="round" strokeLinejoin="round"
+          stroke={light ? 'rgba(0,0,0,.78)' : '#fff'} />
+  </svg>
+);
+
+// TweakColor — curated color/palette picker. Each option is either a single
+// hex string or an array of 1-5 hex strings; the card adapts — a lone color
+// renders solid, a palette renders colors[0] as the hero (left ~2/3) with the
+// rest stacked in a sharp column on the right. onChange emits the
+// option in the shape it was passed (string stays string, array stays array).
+// Without options it falls back to the native color input for back-compat.
+function TweakColor({ label, value, options, onChange }) {
+  if (!options || !options.length) {
+    return (
+      <div className="twk-row twk-row-h">
+        <div className="twk-lbl"><span>{label}</span></div>
+        <input type="color" className="twk-swatch" value={value}
+               onChange={(e) => onChange(e.target.value)} />
+      </div>
+    );
+  }
+  // Native <input type=color> emits lowercase hex per the HTML spec, so
+  // compare case-insensitively. String() guards JSON.stringify(undefined),
+  // which returns the primitive undefined (no .toLowerCase).
+  const key = (o) => String(JSON.stringify(o)).toLowerCase();
+  const cur = key(value);
+  return (
+    <TweakRow label={label}>
+      <div className="twk-chips" role="radiogroup">
+        {options.map((o, i) => {
+          const colors = Array.isArray(o) ? o : [o];
+          const [hero, ...rest] = colors;
+          const sup = rest.slice(0, 4);
+          const on = key(o) === cur;
+          return (
+            <button key={i} type="button" className="twk-chip" role="radio"
+                    aria-checked={on} data-on={on ? '1' : '0'}
+                    aria-label={colors.join(', ')} title={colors.join(' · ')}
+                    style={{ background: hero }}
+                    onClick={() => onChange(o)}>
+              {sup.length > 0 && (
+                <span>
+                  {sup.map((c, j) => <i key={j} style={{ background: c }} />)}
+                </span>
+              )}
+              {on && <__TwkCheck light={__twkIsLight(hero)} />}
+            </button>
+          );
+        })}
+      </div>
+    </TweakRow>
+  );
+}
+
+function TweakButton({ label, onClick, secondary = false }) {
+  return (
+    <button type="button" className={secondary ? 'twk-btn secondary' : 'twk-btn'}
+            onClick={onClick}>{label}</button>
+  );
+}
+
+Object.assign(window, {
+  useTweaks, TweaksPanel, TweakSection, TweakRow,
+  TweakSlider, TweakToggle, TweakRadio, TweakSelect,
+  TweakText, TweakNumber, TweakColor, TweakButton,
+});
+
+</script>
+<script type="text/babel">
+// Spazio tweaks — three expressive controls that reshape the whole site feel.
+// Tweaks: Palette (4 palettes), Type voice (3 pairings), Pace (3 densities).
+
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "palette": "warm-clay",
+  "typeVoice": "editorial",
+  "pace": "regular"
+}/*EDITMODE-END*/;
+
+// ─── Palette presets ───
+// Each tweaks: paper / paper2 / paper3 / ink / ink2 / ink3 / ink4 / accent / accent-deep / accent2
+const PALETTES = {
+  'warm-clay': {
+    name: 'Warm clay',
+    swatch: ['#f6f2ec', '#b5451b', '#1c1917', '#c89a3a'],
+    css: {
+      '--paper':     '#f6f2ec',
+      '--paper2':    '#ede7dc',
+      '--paper3':    '#e0d8c9',
+      '--ink':       '#1c1917',
+      '--ink2':      '#44403c',
+      '--ink3':      '#78716c',
+      '--ink4':      '#a8a29e',
+      '--clay':      '#b5451b',
+      '--clay-deep': '#8f3412',
+      '--ochre':     '#c89a3a',
+      '--line':      'rgba(28,25,23,0.10)',
+      '--line2':     'rgba(28,25,23,0.06)',
+    }
+  },
+  'cool-press': {
+    name: 'Cool press',
+    swatch: ['#eef0f2', '#2b4a7a', '#0f1419', '#7a8a9a'],
+    css: {
+      '--paper':     '#eef0f2',
+      '--paper2':    '#e2e6ea',
+      '--paper3':    '#d2d8de',
+      '--ink':       '#0f1419',
+      '--ink2':      '#2e353d',
+      '--ink3':      '#5a6470',
+      '--ink4':      '#9aa3ad',
+      '--clay':      '#2b4a7a',
+      '--clay-deep': '#1d3559',
+      '--ochre':     '#7a8a9a',
+      '--line':      'rgba(15,20,25,0.10)',
+      '--line2':     'rgba(15,20,25,0.06)',
+    }
+  },
+  'off-white': {
+    name: 'Off-white',
+    swatch: ['#fafaf7', '#1c1917', '#525252', '#a8a29e'],
+    css: {
+      '--paper':     '#fafaf7',
+      '--paper2':    '#f1f0eb',
+      '--paper3':    '#e6e4dd',
+      '--ink':       '#1c1917',
+      '--ink2':      '#403e3a',
+      '--ink3':      '#737067',
+      '--ink4':      '#a8a29e',
+      '--clay':      '#1c1917',
+      '--clay-deep': '#000000',
+      '--ochre':     '#a8a29e',
+      '--line':      'rgba(28,25,23,0.10)',
+      '--line2':     'rgba(28,25,23,0.06)',
+    }
+  },
+  'ochre-press': {
+    name: 'Deep clay',
+    swatch: ['#f0e8d2', '#7a3208', '#1a1815', '#c89a3a'],
+    css: {
+      '--paper':     '#f0e8d2',
+      '--paper2':    '#e3dac0',
+      '--paper3':    '#d2c6a8',
+      '--ink':       '#1a1815',
+      '--ink2':      '#3a3530',
+      '--ink3':      '#6f6a5c',
+      '--ink4':      '#a8a08c',
+      '--clay':      '#7a3208',
+      '--clay-deep': '#5a2806',
+      '--ochre':     '#c89a3a',
+      '--line':      'rgba(26,24,21,0.12)',
+      '--line2':     'rgba(26,24,21,0.06)',
+    }
+  }
+};
+
+// ─── Type voices ───
+const TYPE_VOICES = {
+  'editorial': {
+    name: 'Editorial',
+    googleFont: 'Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600',
+    css: {
+      '--serif':       `'Cormorant Garamond', 'Times New Roman', serif`,
+      '--mono':        `'DM Mono', ui-monospace, monospace`,
+      '--sans':        `'Inter', system-ui, sans-serif`,
+      '--display-weight': '300',
+      '--display-letter': '-0.025em',
+      '--display-line':   '0.93',
+    }
+  },
+  'industrial': {
+    name: 'Industrial',
+    googleFont: 'JetBrains+Mono:wght@300;400;500;600&family=Inter+Tight:wght@300;400;500;600;700&family=DM+Mono:wght@300;400;500',
+    css: {
+      '--serif':       `'Inter Tight', system-ui, sans-serif`,
+      '--mono':        `'JetBrains Mono', ui-monospace, monospace`,
+      '--sans':        `'Inter Tight', system-ui, sans-serif`,
+      '--display-weight': '500',
+      '--display-letter': '-0.04em',
+      '--display-line':   '0.95',
+    }
+  },
+  'modern-serif': {
+    name: 'Modern serif',
+    googleFont: 'Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=JetBrains+Mono:wght@300;400&family=Inter:wght@400;500;600',
+    css: {
+      '--serif':       `'Fraunces', 'Times New Roman', serif`,
+      '--mono':        `'JetBrains Mono', ui-monospace, monospace`,
+      '--sans':        `'Inter', system-ui, sans-serif`,
+      '--display-weight': '300',
+      '--display-letter': '-0.035em',
+      '--display-line':   '0.92',
+    }
+  }
+};
+
+// ─── Pace presets ───
+const PACES = {
+  'tight': {
+    name: 'Tight',
+    css: {
+      '--pace-section': '76px',
+      '--pace-section-lg': '88px',
+      '--pace-display-mult': '0.82',
+      '--pace-gap':     '40px',
+    }
+  },
+  'regular': {
+    name: 'Regular',
+    css: {
+      '--pace-section': '120px',
+      '--pace-section-lg': '140px',
+      '--pace-display-mult': '1',
+      '--pace-gap':     '60px',
+    }
+  },
+  'spacious': {
+    name: 'Spacious',
+    css: {
+      '--pace-section': '160px',
+      '--pace-section-lg': '200px',
+      '--pace-display-mult': '1.18',
+      '--pace-gap':     '80px',
+    }
+  }
+};
+
+// ─── Apply tweaks to <html> ───
+function applyTweaks(t) {
+  const root = document.documentElement;
+  const merged = {
+    ...PALETTES[t.palette].css,
+    ...TYPE_VOICES[t.typeVoice].css,
+    ...PACES[t.pace].css,
+  };
+  for (const [k, v] of Object.entries(merged)) {
+    root.style.setProperty(k, v);
+  }
+  // Mark body for any voice-specific styles
+  document.body.dataset.typeVoice = t.typeVoice;
+  document.body.dataset.palette = t.palette;
+  document.body.dataset.pace = t.pace;
+
+  // Load Google Font if not already
+  const fontKey = `font-${t.typeVoice}`;
+  if (!document.getElementById(fontKey)) {
+    const link = document.createElement('link');
+    link.id = fontKey;
+    link.rel = 'stylesheet';
+    link.href = `https://fonts.googleapis.com/css2?family=${TYPE_VOICES[t.typeVoice].googleFont}&display=swap`;
+    document.head.appendChild(link);
+  }
+}
+
+// ─── Custom palette swatch control ───
+function PaletteSwatch({ value, onChange }) {
+  return (
+    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginTop: 8 }}>
+      {Object.entries(PALETTES).map(([key, p]) => (
+        <button
+          key={key}
+          type="button"
+          onClick={() => onChange(key)}
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 6,
+            padding: 10,
+            background: value === key ? 'rgba(255,255,255,0.06)' : 'transparent',
+            border: value === key ? '1px solid rgba(255,255,255,0.25)' : '1px solid rgba(255,255,255,0.1)',
+            borderRadius: 6,
+            cursor: 'pointer',
+            transition: 'all 0.15s',
+            textAlign: 'left',
+          }}
+        >
+          <div style={{ display: 'flex', height: 22, borderRadius: 3, overflow: 'hidden' }}>
+            {p.swatch.map((c, i) => (
+              <div key={i} style={{ flex: 1, background: c }} />
+            ))}
+          </div>
+          <span style={{
+            fontFamily: 'ui-monospace, monospace',
+            fontSize: 10,
+            letterSpacing: '0.1em',
+            textTransform: 'uppercase',
+            color: value === key ? 'rgba(255,255,255,0.95)' : 'rgba(255,255,255,0.55)',
+          }}>{p.name}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+// ─── Main app ───
+function SpazioTweaks() {
+  const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+
+  // Apply on mount + any change
+  React.useEffect(() => { applyTweaks(t); }, [t.palette, t.typeVoice, t.pace]);
+
+  return (
+    <TweaksPanel title="Tweaks">
+      <TweakSection label="Palette" hint="Reshape the mood — warm, cool, minimal, or inverted." />
+      <PaletteSwatch value={t.palette} onChange={(v) => setTweak('palette', v)} />
+
+      <TweakSection label="Type voice" hint="The whole typographic personality." />
+      <TweakRadio
+        label="Voice"
+        value={t.typeVoice}
+        options={[
+          { value: 'editorial',    label: 'Editorial' },
+          { value: 'industrial',   label: 'Industrial' },
+          { value: 'modern-serif', label: 'Modern serif' },
+        ]}
+        onChange={(v) => setTweak('typeVoice', v)}
+      />
+
+      <TweakSection label="Pace" hint="How dense the page reads — tight to spacious." />
+      <TweakRadio
+        label="Density"
+        value={t.pace}
+        options={['tight', 'regular', 'spacious']}
+        onChange={(v) => setTweak('pace', v)}
+      />
+    </TweaksPanel>
+  );
+}
+
+// Mount
+const tweaksRoot = document.getElementById('spazio-tweaks-root');
+if (tweaksRoot) {
+  const root = ReactDOM.createRoot(tweaksRoot);
+  root.render(<SpazioTweaks />);
+}
+
+</script>
+
+</body>
+</html>
